@@ -1,10 +1,10 @@
-# Berkas kunci sementara Microsoft Office
+# Temporary Microsoft Office lock files
 ~$*
 
-# Berkas autosave MATLAB
+# MATLAB autosave files
 *.asv
 
-# Berkas sementara sistem dan ruang kerja
+# System and scratch files
 Thumbs.db
 .DS_Store
 _scratch/
