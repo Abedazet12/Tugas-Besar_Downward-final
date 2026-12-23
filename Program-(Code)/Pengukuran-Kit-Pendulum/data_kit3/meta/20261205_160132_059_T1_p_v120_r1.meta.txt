@@ -1,0 +1,16 @@
+run_id       : 20261205_160132_059_T1_p_v120_r1
+uji          : VSWEEP
+perintah     : VSWEEP 0.1200 1.197 0.4090 2.0 4.0 20 0.28
+waktu        : 2026-12-05 16:01:32
+fs_Hz        : 500.000
+n_sampel     : 838
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : -358
+refth_count  : 343
+overruns     : 0
+aborted      : 0
+ncol         : 4
+ringkas      : #SUM VSWEEP v_ref=0.1200 v_mean=0.0808 v_min=0.0562 v_max=0.0938 u_mean=0.7537 u_std=0.0167 win_ms=20.0 drive_s=1.20 tail_s=0.28 aborted=0
+ringkas      : #SUM VSWEEP tail_dx=0.0011 tail_v_mean=0.0040
+sha256_csv   : e7885923ffaa5195a2992e56898b723c1edaa1cffae958b69abd4bc37cb82281

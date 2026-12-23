@@ -1,0 +1,3 @@
+test=STEP
+waktu=11-Dec-2026 14:54:46
+port=COM3

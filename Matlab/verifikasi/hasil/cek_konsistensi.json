@@ -1,0 +1,606 @@
+{
+  "firmware": "D:\\ITB\\Semester VII\\Sistem Kendali Multivariabel\\Tugas-Besar_Kit-2\\Tugas-Besar_Downward-final\\Matlab\\..\\Program-(Code)\\Swing-Up-Kit-Pendulum\\esp32_swingup",
+  "butir": [
+    {
+      "kelompok": "plant",
+      "nama": "Mp",
+      "fw": 0.495,
+      "ref": 0.495,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "m",
+      "fw": 0.175,
+      "ref": 0.175,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "l",
+      "fw": 0.16,
+      "ref": 0.16,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "Jp",
+      "fw": 0.005844,
+      "ref": 0.005844,
+      "tol": 1E-12
+    },
+    {
+      "kelompok": "plant",
+      "nama": "ku",
+      "fw": 5.6726,
+      "ref": 5.6726,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "beq",
+      "fw": 0.97,
+      "ref": 0.97,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "Fk",
+      "fw": 2.235,
+      "ref": 2.235,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "Fs",
+      "fw": 3.967,
+      "ref": 3.967,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "Bth",
+      "fw": 0.0001938,
+      "ref": 0.0001938,
+      "tol": 1E-12
+    },
+    {
+      "kelompok": "plant",
+      "nama": "Tk",
+      "fw": 0.001516689,
+      "ref": 0.001516689,
+      "tol": 1E-12
+    },
+    {
+      "kelompok": "plant",
+      "nama": "vs",
+      "fw": 0.02,
+      "ref": 0.02,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "ws",
+      "fw": 0.02,
+      "ref": 0.02,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "plant",
+      "nama": "g",
+      "fw": 9.81,
+      "ref": 9.81,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "LQR",
+      "nama": "K1",
+      "fw": -8.3333333333,
+      "ref": -8.3333333333332824,
+      "tol": 1E-8
+    },
+    {
+      "kelompok": "LQR",
+      "nama": "K2",
+      "fw": 13.5842886405,
+      "ref": 13.584288640523267,
+      "tol": 1E-8
+    },
+    {
+      "kelompok": "LQR",
+      "nama": "K3",
+      "fw": -5.2359616203,
+      "ref": -5.23596162027934,
+      "tol": 1E-8
+    },
+    {
+      "kelompok": "LQR",
+      "nama": "K4",
+      "fw": 1.8312769643,
+      "ref": 1.8312769642793076,
+      "tol": 1E-8
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "ke",
+      "fw": 8,
+      "ref": 8,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "ki",
+      "fw": 0.05,
+      "ref": 0.05,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "aPump",
+      "fw": 4.5,
+      "ref": 4.5,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "wRef",
+      "fw": 2.5,
+      "ref": 2.5,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "zRef",
+      "fw": 0.7,
+      "ref": 0.7,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "xRefMax",
+      "fw": 0.08,
+      "ref": 0.08,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "barRef",
+      "fw": 0.75,
+      "ref": 0.75,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "kp",
+      "fw": 130,
+      "ref": 130,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "kd",
+      "fw": 4.03,
+      "ref": 4.03,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "uSwMax",
+      "fw": 1,
+      "ref": 1,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "ffGain",
+      "fw": 1,
+      "ref": 1,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "ffSharp",
+      "fw": 20,
+      "ref": 20,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "Tramp",
+      "fw": 0.4,
+      "ref": 0.4,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "Tkick",
+      "fw": 0.03,
+      "ref": 0.03,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "uKick",
+      "fw": 0.35,
+      "ref": 0.35,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "swingup",
+      "nama": "IintMax",
+      "fw": 2,
+      "ref": 2,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "handover",
+      "nama": "dEThr",
+      "fw": 0.01,
+      "ref": 0.01,
+      "tol": 1E-12
+    },
+    {
+      "kelompok": "handover",
+      "nama": "phiThr",
+      "fw": 0.5235987756,
+      "ref": 0.52359877559829882,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "handover",
+      "nama": "cartBoxX",
+      "fw": 0.03,
+      "ref": 0.03,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "handover",
+      "nama": "cartBoxV",
+      "fw": 0.15,
+      "ref": 0.15,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "batas",
+      "nama": "uMax",
+      "fw": 1,
+      "ref": 1,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "batas",
+      "nama": "xLim",
+      "fw": 0.1,
+      "ref": 0.1,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "batas",
+      "nama": "phiFall",
+      "fw": 1.2,
+      "ref": 1.2,
+      "tol": 1E-9
+    },
+    {
+      "kelompok": "diskret",
+      "nama": "Ts",
+      "fw": 0.002,
+      "ref": 0.002,
+      "tol": 1E-12
+    },
+    {
+      "kelompok": "diskret",
+      "nama": "nsub",
+      "fw": 2,
+      "ref": 2,
+      "tol": 1E-12
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku qscale",
+      "fw": 10,
+      "ref": 10,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku kgain",
+      "fw": 1,
+      "ref": 1,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(1,1)",
+      "fw": 0.776866,
+      "ref": 0.77686556495735537,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(1,2)",
+      "fw": -6E-6,
+      "ref": -6.13601692344616E-6,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(2,1)",
+      "fw": -0.008721,
+      "ref": -0.008720549843155425,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(2,2)",
+      "fw": 0.337057,
+      "ref": 0.33705672325040387,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(3,1)",
+      "fw": 246.288861,
+      "ref": 246.28886095526752,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(3,2)",
+      "fw": 0.001965,
+      "ref": 0.0019652668683581421,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(4,1)",
+      "fw": -9.341931,
+      "ref": -9.3419313311709153,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "baku L(4,2)",
+      "fw": 34.161108,
+      "ref": 34.161107668124323,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat qscale",
+      "fw": 5,
+      "ref": 5,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat kgain",
+      "fw": 1.7,
+      "ref": 1.7,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(1,1)",
+      "fw": 1.212197,
+      "ref": 1.2121971755033076,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(1,2)",
+      "fw": -1.1E-5,
+      "ref": -1.0927045132743465E-5,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(2,1)",
+      "fw": -0.01553,
+      "ref": -0.015529592389875732,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(2,2)",
+      "fw": 0.496656,
+      "ref": 0.49665593967962446,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(3,1)",
+      "fw": 335.320495,
+      "ref": 335.32049496357058,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(3,2)",
+      "fw": 0.003387,
+      "ref": 0.0033865488985530116,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(4,1)",
+      "fw": -14.63232,
+      "ref": -14.632320083241137,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "cepat L(4,2)",
+      "fw": 42.48316,
+      "ref": 42.483160350410436,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus qscale",
+      "fw": 0.15,
+      "ref": 0.15,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus kgain",
+      "fw": 1.3,
+      "ref": 1.3,
+      "tol": 1E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(1,1)",
+      "fw": 0.515343,
+      "ref": 0.51534323795148174,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(1,2)",
+      "fw": -5E-6,
+      "ref": -5.2339601361060879E-6,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(2,1)",
+      "fw": -0.007439,
+      "ref": -0.007438540475596867,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(2,2)",
+      "fw": 0.175423,
+      "ref": 0.17542340615535867,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(3,1)",
+      "fw": 63.655842,
+      "ref": 63.655841681606383,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(3,2)",
+      "fw": 0.003153,
+      "ref": 0.0031525130192838128,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(4,1)",
+      "fw": -6.078049,
+      "ref": -6.0780487885455026,
+      "tol": 5E-6
+    },
+    {
+      "kelompok": "ELO",
+      "nama": "halus L(4,2)",
+      "fw": 6.346657,
+      "ref": 6.3466568392042584,
+      "tol": 5E-6
+    }
+  ],
+  "status": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "bawaan": [
+    "TRIG bawaan (C.trigCart)",
+    "VISC bawaan (C.visc)",
+    "KICK bawaan (C.kick)",
+    "EST bawaan (C.est)",
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0
+  ],
+  "bawaan_status": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "estimator_fd_ada": true,
+  "n_pass": 72,
+  "n_total": 72
+}

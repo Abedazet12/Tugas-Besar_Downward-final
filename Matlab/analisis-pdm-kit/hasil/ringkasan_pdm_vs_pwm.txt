@@ -1,0 +1,84 @@
+ANALISIS PDM vs PWM DARI LOG UJI KIT (11-12-2026)
+Sumber data: Program-(Code)/Swing-Up-Kit-Pendulum_PDM/data/*.mat
+Parameter plant: Matlab/parameter_plant.m
+Skrip: Matlab/analisis-pdm-kit/jalankan_analisis_pdm.m
+u0 = Fs/ku = 0.6993 ; Fk/ku = 0.3940 ; defisit = 0.3053
+
+(1) Setelan per log, dibaca dari R.cfg
+log               est visc pdm   umax   xlim  xref_mm    t_bal      dur
+fw_fd_pdm           0    0   1  1.000  0.120      3.9     3.99    20.51
+fw_fd_pwm           0    0   0  1.000  0.120      8.2     3.89    20.51
+fw_elo_pdm          1    0   1  1.000  0.120     -6.3     5.82    20.53
+fw_elo_pdm_visc     1    1   1  1.000  0.120    -12.7     5.64    20.54
+fw_elo_pwm          1    0   0  1.000  0.130     11.5     3.81     6.46
+
+(2) Metrik fase mantap, jendela 5 s terakhir
+log                 p2p p2p_geser_med p2p_geser_p90    rms   maks phi_p2p phi_maks   fdom u_cmd_rms cmd_sat u_app_rms app_sat dead_cmd dead_app diam_frac diam_maks diam_n uMean_bias
+fw_fd_pdm         38.58  17.54  32.67  12.74  24.19   1.80   0.90   0.20   0.51   9.80   1.00 100.00  79.20   0.00   8.80   0.09  11.00   0.48
+fw_fd_pwm        103.71  53.58  94.75  34.39  54.04   4.95   2.79   0.20   0.68  27.40   0.68  27.40  56.80  56.80   3.20   0.06   5.00   0.34
+fw_elo_pdm        28.17  15.08  16.71   7.71  15.41   2.93   1.52   0.20   0.39   0.00   1.00 100.00  92.20   0.00   0.20   0.01   1.00   0.39
+fw_elo_pdm_visc  107.17  17.79  98.12  31.72  73.20   5.11   2.94   0.20   0.46   1.60   1.00 100.00  86.60   0.00   0.40   0.01   2.00   0.40
+fw_elo_pwm       245.63 244.79 245.63  95.43 130.12 352.12 179.84   0.86   0.95  80.17   0.95  80.17   6.03   6.03  20.69   0.19   2.00   0.29
+
+(3) Merada atau menetap: 5 s pertama vs 5 s terakhir fase mantap
+log                p2p_awal  p2p_akhir   med_awal  med_akhir    rasio
+fw_fd_pdm              51.7       38.6       23.8       17.5     1.36
+fw_fd_pwm             138.8      103.7       69.1       53.6     1.29
+fw_elo_pdm             35.2       28.2       13.0       15.1     0.86
+fw_elo_pdm_visc       119.0      107.2       20.6       17.8     1.16
+fw_elo_pwm            245.6      245.6      244.8      244.8     1.00
+
+(4) Pasangan FD: PWM vs PDM
+catatan: est=0, visc=0, umax=1.0, xlim=0.120; satu-satunya pasangan setelan identik
+metrik                  PWM        PDM    PWM/PDM
+p2p                  103.71      38.58       2.69
+p2p_geser_med         53.58      17.54       3.05
+p2p_geser_p90         94.75      32.67       2.90
+rms                   34.39      12.74       2.70
+maks                  54.04      24.19       2.23
+phi_p2p                4.95       1.80       2.75
+phi_maks               2.79       0.90       3.10
+u_cmd_rms              0.68       0.51       1.33
+u_cmd_absmean          0.59       0.41       1.44
+cmd_sat               27.40       9.80       2.80
+dead_cmd              56.80      79.20       0.72
+dead_app              56.80       0.00        NaN
+diam_frac              3.20       8.80       0.36
+diam_maks              0.06       0.09       0.67
+f1                     0.20       0.20       1.00
+a1                    46.89      18.03       2.60
+f2                     0.80        NaN        NaN
+a2                     7.17        NaN        NaN
+
+(4) Pasangan ELO: PWM vs PDM
+catatan: PWM berhenti sendiri (xlim 0.130, durasi 2.65 s); visc PWM=0 vs PDM=1
+metrik                  PWM        PDM    PWM/PDM
+p2p                  245.63      28.17       8.72
+p2p_geser_med        244.79      15.08      16.23
+p2p_geser_p90        245.63      16.71      14.70
+rms                   95.43       7.71      12.38
+maks                 130.12      15.41       8.44
+phi_p2p              352.12       2.93     120.36
+phi_maks             179.84       1.52     118.45
+u_cmd_rms              0.95       0.39       2.43
+u_cmd_absmean          0.94       0.33       2.85
+cmd_sat               80.17       0.00        NaN
+dead_cmd               6.03      92.20       0.07
+dead_app               6.03       0.00        NaN
+diam_frac             20.69       0.20     103.45
+diam_maks              0.19       0.01      19.00
+f1                     0.86       0.20       4.31
+a1                    99.93       8.22      12.16
+f2                      NaN       3.20        NaN
+a2                      NaN       4.42        NaN
+
+(5) Referensi simulasi (median 9 IC)
+solusi     n        p2p_med   uEff_med    T_med
+D0         9       34.92 mm      0.443   2.78 s
+S1         9        2.13 mm      0.349   1.85 s
+S2         9       14.04 mm      0.597   0.28 s
+S3         9        2.04 mm      0.348   1.84 s
+S1+S2      9       13.00 mm      0.580   0.28 s
+S1-ELO     9        3.21 mm      0.236   1.90 s
+S3-ELO     9        2.92 mm      0.234   1.98 s
+S1@u85     9        4.13 mm      0.397   2.04 s

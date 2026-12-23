@@ -1,0 +1,57 @@
+=================================================================
+ AREA CATCH KONTROLER BALANCE LQR
+=================================================================
+ Desain LQR : A21, K = [-8.333 +13.584 -5.236 +1.831 ]
+ Parameter  : parameter_plant.m (old-v1, sama dengan firmware)
+ Waktu      : 2026-12-08 10:10:26
+ Kriteria   : |x| <= 0.100 m, |phi| < 0.017 rad akhir, |phidot| < 0.10 rad/s,
+              |x| akhir <= 0.050 m, |xdot| <= 0.05 m/s, tenang 0.8 s terakhir
+ Satuan     : dE = E* - Ep [J], E* = 2*mgl = 0.54936 J
+=================================================================
+
+[1] SAPUAN HALUS: 19565 kondisi awal (|phi| 0..1 rad, phidot -6..6 rad/s)
+  ok = 19.2%, luas daerah catch = 2.351 rad.rad/s
+  Sudut terjauh yang masih tertangkap: 1.000 rad (57.3 deg)
+
+[2] BATAS DAERAH CATCH PER SUDUT
+     phi   wd_min   wd_max        n
+    0.000    -1.52     1.52       77
+    0.062    -1.96     1.04       76
+    0.125    -2.40     0.60       76
+    0.188    -2.80     0.12       74
+    0.250    -3.24    -0.32       74
+    0.312    -3.64    -0.80       72
+    0.375    -4.04    -1.24       71
+    0.438    -4.40    -1.72       68
+    0.500    -4.80    -2.20       66
+    0.562    -5.16    -2.64       64
+    0.625    -5.52    -3.12       61
+    0.688    -5.88    -3.60       58
+    0.750    -6.00    -4.04       50
+    0.812    -6.00    -4.52       38
+    0.875    -6.00    -5.00       26
+    0.938    -6.00    -5.44       15
+    1.000    -6.00    -5.92        3
+
+[3] TITIK TERTANGKAP DI DALAM KOTAK HANDOVER (|phi| <= 30 deg)
+    |dE|/E*    arah         n   tertangkap
+       5.0%   semua      182     52.7%
+       5.0%   naik        91     69.2%
+       1.0%   semua      182     65.4%
+       1.0%   naik        91    100.0%
+       0.5%   semua      182     63.2%
+       0.5%   naik        91    100.0%
+
+[4] TOLERANSI STATE CART DI TITIK HANDOVER
+  Grid x0 13 titik, xdot0 11 titik; 4 keadaan pendulum wakil di kotak 1%
+  Batas rel 0.100 m: lolos  72.7%, kotak simetris |x| <= 0.010 m, |xdot| <= 0.080 m/s
+  Batas rel 0.120 m: lolos  82.5%, kotak simetris |x| <= 0.020 m, |xdot| <= 0.080 m/s
+
+[5] SENSITIVITAS
+  kasus                        luas     frac%
+  nominal                       2.351     19.2
+  tanpa feedforward             0.001      0.0
+  gain LQR 0.9x                 2.344     19.2
+  gain LQR 1.1x                 2.353     19.2
+  Ts 4 ms                       2.352     19.2
+  batas rel 0.120 m             2.689     22.0

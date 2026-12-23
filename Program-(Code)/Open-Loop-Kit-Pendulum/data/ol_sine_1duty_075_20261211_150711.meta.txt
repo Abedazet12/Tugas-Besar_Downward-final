@@ -1,0 +1,3 @@
+test=FORCE
+waktu=11-Dec-2026 15:01:38
+port=COM3

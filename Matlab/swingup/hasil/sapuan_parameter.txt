@@ -1,0 +1,46 @@
+=================================================================
+ SAPUAN SATU-PARAMETER HUKUM SWING-UP
+=================================================================
+ Waktu      : 2026-12-08 12:39:21
+ Kontroler  : nominal, EST 0, TRIG 0, VISC 1
+ Uji        : 9 kondisi awal, horizon 12 s, pengukuran terkuantisasi
+=================================================================
+
+[aPump]
+  nilai   handover   tangkap   t median [s]   max|x| [mm]
+     2.5      9/9        3/9         6.02           82.3
+     3.5      9/9        8/9         5.64           89.8
+     4.5      9/9        9/9         3.28           91.8
+     5.5      9/9        9/9         4.85           99.6
+     6.5      0/9        0/9          NaN           99.9
+
+[wRef]
+  nilai   handover   tangkap   t median [s]   max|x| [mm]
+     1.5      9/9        9/9         4.90           95.9
+     2.5      9/9        9/9         3.28           91.8
+     3.5      9/9        9/9         4.39           87.6
+
+[zRef]
+  nilai   handover   tangkap   t median [s]   max|x| [mm]
+     0.4      3/9        2/9         5.83          100.0
+     0.7      9/9        9/9         3.28           91.8
+       1      9/9        9/9         4.99           89.7
+
+[kp]
+  nilai   handover   tangkap   t median [s]   max|x| [mm]
+      65      9/9        5/9         5.95           90.8
+     130      9/9        9/9         3.28           91.8
+     260      9/9        9/9         3.33           93.7
+
+[kd]
+  nilai   handover   tangkap   t median [s]   max|x| [mm]
+       2      9/9        9/9         5.05           94.4
+    4.03      9/9        9/9         3.28           91.8
+       8      9/9        9/9         5.16           92.9
+
+[ki]
+  nilai   handover   tangkap   t median [s]   max|x| [mm]
+       0      9/9        7/9         5.16           92.1
+    0.05      9/9        9/9         3.28           91.8
+    0.15      9/9        9/9         3.14           91.8
+

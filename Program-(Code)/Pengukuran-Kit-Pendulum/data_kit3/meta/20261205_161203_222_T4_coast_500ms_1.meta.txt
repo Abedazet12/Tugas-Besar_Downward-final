@@ -1,0 +1,15 @@
+run_id       : 20261205_161203_222_T4_coast_500ms_1
+uji          : COAST
+perintah     : COAST 1.000 500 2.50
+waktu        : 2026-12-05 16:12:03
+fs_Hz        : 500.000
+n_sampel     : 1250
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : -1466
+refth_count  : 340
+overruns     : 0
+aborted      : 0
+ncol         : 4
+ringkas      : #SUM COAST v0=0.410 dx=0.0154 ton_ms=500.0 aborted=0
+sha256_csv   : af87ff967b636fb0664ea866199c4698f70e46896df001ce95013ea5862d6115

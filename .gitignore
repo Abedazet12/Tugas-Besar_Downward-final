@@ -1,0 +1,10 @@
+# Berkas kunci sementara Microsoft Office
+~$*
+
+# Berkas autosave MATLAB
+*.asv
+
+# Berkas sementara sistem dan ruang kerja
+Thumbs.db
+.DS_Store
+_scratch/

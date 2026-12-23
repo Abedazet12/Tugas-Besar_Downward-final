@@ -1,0 +1,14 @@
+run_id       : 20261205_151010_027_T8_stiff_p10_r3
+uji          : REC
+perintah     : REC 2 3
+waktu        : 2026-12-05 15:10:10
+fs_Hz        : 500.000
+n_sampel     : 1000
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : -2
+refth_count  : -208
+overruns     : 0
+aborted      : 0
+ncol         : 4
+sha256_csv   : 77a9156fac793d90ebcaad85abea2457101759034000f762993b3d6dfc44ce2c

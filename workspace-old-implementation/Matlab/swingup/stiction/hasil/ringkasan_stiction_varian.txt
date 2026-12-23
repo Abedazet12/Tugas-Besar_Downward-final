@@ -1,0 +1,94 @@
+Gain dimuat dari D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil\desain_swingup.mat (tidak diubah)
+=================================================================
+ KASKADE PADA PLANT VARIAN DENGAN GESEK STATIK
+=================================================================
+ Waktu  : 2026-11-30 22:32:23
+ Gain   : ke = 8.00, ki = 0.050, aPump = 4.50, xRefMax = 0.080, kp = 130, kd = 4.03 (sama)
+ ELO    : rho = 0.8551; model observer = model nominal (tidak diubah)
+ Fs     : 2.014 N -> u0 = 0.6976 duty; ambang dengan FF 0.1483 duty
+ Uji    : |dE|/E* <= 1.0%, |phi| <= 30 deg, |x| <= 30 mm, |xdot| <= 0.15 m/s (tabel 14)
+=================================================================
+
+[1] 9 kondisi awal, ELO, pengukuran terkuantisasi, TS 2 ms
+
+[2] KASUS A - plant nominal (model desain)
+  kasus        #  tTrig   dEest  dEtrue    phi  x [mm]     xdot  lengket   ok
+  nominal      1      -       -       -      -       -        -        -    0
+  nominal      2      -       -       -      -       -        -        -    0
+  nominal      3      -       -       -      -       -        -        -    0
+  nominal      4      -       -       -      -       -        -        -    0
+  nominal      5      -       -       -      -       -        -        -    0
+  nominal      6      -       -       -      -       -        -        -    0
+  nominal      7      -       -       -      -       -        -        -    0
+  nominal      8      -       -       -      -       -        -        -    0
+  nominal      9      -       -       -      -       -        -        -    0
+  Ringkas nominal: trigger 0/9, tangkap 0/9
+
+[3] KASUS B - plant varian, Fs = 2.014 N, cabang lepas kinetic
+  kasus        #  tTrig   dEest  dEtrue    phi  x [mm]     xdot  lengket   ok
+  stiction     1      -       -       -      -       -        -       0%    0
+  stiction     2      -       -       -      -       -        -       0%    0
+  stiction     3      -       -       -      -       -        -       0%    0
+  stiction     4      -       -       -      -       -        -       0%    0
+  stiction     5      -       -       -      -       -        -       0%    0
+  stiction     6      -       -       -      -       -        -       0%    0
+  stiction     7      -       -       -      -       -        -       1%    0
+  stiction     8      -       -       -      -       -        -       0%    0
+  stiction     9      -       -       -      -       -        -       0%    0
+  Ringkas stiction: trigger 0/9, tangkap 0/9
+  [stiction] lengket 0.3% sub-langkah: swing-up 0.3%, balance 0.0%
+  [stiction] breakaway 3/run, episoda lengket 31, lengket terpanjang 0.09 s
+  [stiction] gagal: rel 0, jatuh 0, tidak tenang 0 (dari 9)
+
+[3b] KASUS B2 - plant varian, state sebenarnya tanpa ELO dan tanpa kuantisasi
+  kasus        #  tTrig   dEest  dEtrue    phi  x [mm]     xdot  lengket   ok
+  stic-noELO   1      -       -       -      -       -        -       0%    0
+  stic-noELO   2      -       -       -      -       -        -       0%    0
+  stic-noELO   3      -       -       -      -       -        -       1%    0
+  stic-noELO   4      -       -       -      -       -        -       0%    0
+  stic-noELO   5      -       -       -      -       -        -       0%    0
+  stic-noELO   6      -       -       -      -       -        -       0%    0
+  stic-noELO   7      -       -       -      -       -        -       0%    0
+  stic-noELO   8      -       -       -      -       -        -       0%    0
+  stic-noELO   9      -       -       -      -       -        -       0%    0
+  Ringkas stic-noELO: trigger 0/9, tangkap 0/9
+  [stic-noELO] lengket 0.4% sub-langkah: swing-up 0.4%, balance 0.0%
+  [stic-noELO] breakaway 4/run, episoda lengket 38, lengket terpanjang 0.10 s
+  [stic-noELO] gagal: rel 0, jatuh 0, tidak tenang 0 (dari 9)
+
+[4] KASUS C - plant varian, cabang lepas Stribeck
+  kasus        #  tTrig   dEest  dEtrue    phi  x [mm]     xdot  lengket   ok
+  stribeck     1      -       -       -      -       -        -       0%    0
+  stribeck     2      -       -       -      -       -        -       1%    0
+  stribeck     3      -       -       -      -       -        -       0%    0
+  stribeck     4      -       -       -      -       -        -       1%    0
+  stribeck     5      -       -       -      -       -        -       0%    0
+  stribeck     6      -       -       -      -       -        -       0%    0
+  stribeck     7      -       -       -      -       -        -       1%    0
+  stribeck     8      -       -       -      -       -        -       0%    0
+  stribeck     9      -       -       -      -       -        -       0%    0
+  Ringkas stribeck: trigger 0/9, tangkap 0/9
+  [stribeck] lengket 0.5% sub-langkah: swing-up 0.5%, balance 0.0%
+  [stribeck] breakaway 3/run, episoda lengket 29, lengket terpanjang 0.13 s
+  [stribeck] gagal: rel 0, jatuh 0, tidak tenang 0 (dari 9)
+
+[5] KASUS D - sapuan Fs (kelipatan Fs identifikasi)
+  Fs/FsN   Fs [N]   trig     ok     rel   jatuh  tenang lengket%   t med  |dE|max
+    0.00    0.000     0%     0%       0       0       0      0.0     NaN     NaN%
+    0.25    0.503     0%     0%       0       0       0      0.0     NaN     NaN%
+    0.50    1.007     0%     0%       0       0       0      0.0     NaN     NaN%
+    0.75    1.510     0%     0%       0       0       0      0.2     NaN     NaN%
+    1.00    2.014     0%     0%       0       0       0      0.3     NaN     NaN%
+    1.25    2.517     0%     0%       0       0       0      0.8     NaN     NaN%
+    1.50    3.021     0%     0%       0       0       0     78.1     NaN     NaN%
+  Cek identitas: Fs = 0 memberi tTrig yang sama dengan plant nominal
+    selisih maks |tTrig(Fs=0) - tTrig(nominal)| = NaN s
+
+[6] KASUS E - sapuan duty pulsa kick pada plant varian
+  u_kick     trig       ok     t med lengket%
+    0.55       0%       0%       NaN      0.3
+    0.70       0%       0%       NaN      0.3
+    0.85       0%       0%       NaN      0.3
+    1.00       0%       0%       NaN      0.3
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\stiction\hasil

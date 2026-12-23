@@ -1,0 +1,33 @@
+=================================================================
+ UJI BAIL-OUT: GANGGUAN BESAR SAAT BALANCE, LALU SWING-UP LAGI
+=================================================================
+ Waktu : 2026-12-12 14:27:25
+ Gangguan: gaya [0 9 12 15 20] N pada cart selama 80 ms, 1 s setelah handover
+ Ctrl   : gain A21, TRIG 1, bail xBail 0.120 m / phiBail 1.05 rad / horizon 150
+
+ kasus                        max|x|  bail    mode     phi  x akhir re-catch  hasil
+                                [mm]         akhir   [deg]     [mm]     [s]
+ FD ff1.0 bail0 F0              87.3     0       3    -0.0     -1.0       -  OK
+ FD ff1.0 bail0 F9              88.7     0       3    +0.0      1.0       -  OK
+ FD ff1.0 bail0 F12            140.0     0       3   +34.5   -142.7       -  gagal
+ FD ff1.0 bail0 F15            128.8     0       3   +69.3     94.8       -  gagal
+ FD ff1.0 bail0 F20            140.0     0       3   +41.5    143.9       -  gagal
+ FD ff1.0 bail1 F0              87.3     0       3    -0.0     -1.0       -  OK
+ FD ff1.0 bail1 F9              87.3     1       3    -0.1     -1.1    6.33  OK
+ FD ff1.0 bail1 F12             87.3     1       3    -0.0     -0.9    6.22  OK
+ FD ff1.0 bail1 F15            128.8     1       3    +0.1      1.1    9.69  OK
+ FD ff1.0 bail1 F20            140.0     1       2   +41.5    143.9       -  gagal
+ ELO ff1.2 bail0 F0             88.3     0       3    -0.2     -0.9       -  OK
+ ELO ff1.2 bail0 F9            140.0     0       3    +7.7   -142.2       -  gagal
+ ELO ff1.2 bail0 F12           110.8     0       3   +69.2     39.8       -  gagal
+ ELO ff1.2 bail0 F15           140.0     0       3   +43.0    142.1       -  gagal
+ ELO ff1.2 bail0 F20           140.0     0       3   +40.8    142.1       -  gagal
+ ELO ff1.2 bail1 F0             88.3     0       3    -0.2     -0.9       -  OK
+ ELO ff1.2 bail1 F9             88.3     1       3    +0.2      0.9    7.40  OK
+ ELO ff1.2 bail1 F12           110.8     1       3    +0.3      1.4   12.45  OK
+ ELO ff1.2 bail1 F15           140.0     1       2   +43.0    142.1       -  gagal
+ ELO ff1.2 bail1 F20           140.0     1       2   +40.8    142.1       -  gagal
+
+ Catatan: "bail" = jumlah kejadian bail-out; setelah bail firmware wajib
+ melihat |phi| > phiReArm dulu sebelum boleh handover lagi, sehingga
+ urutannya: balance -> lepas -> jatuh -> swing-up -> handover -> balance.

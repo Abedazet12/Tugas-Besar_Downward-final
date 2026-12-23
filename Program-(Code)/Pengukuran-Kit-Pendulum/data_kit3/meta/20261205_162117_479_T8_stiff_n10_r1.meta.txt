@@ -1,0 +1,14 @@
+run_id       : 20261205_162117_479_T8_stiff_n10_r1
+uji          : REC
+perintah     : REC 2 3
+waktu        : 2026-12-05 16:21:17
+fs_Hz        : 500.000
+n_sampel     : 1000
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : 810
+refth_count  : 276
+overruns     : 0
+aborted      : 0
+ncol         : 4
+sha256_csv   : fff1c2eb70d01e05f2d968a2cc24d877d9f5170a39482ba9c1d9c3378f181eaf

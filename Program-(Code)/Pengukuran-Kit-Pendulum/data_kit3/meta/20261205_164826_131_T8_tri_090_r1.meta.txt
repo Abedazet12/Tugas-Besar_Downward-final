@@ -1,0 +1,14 @@
+run_id       : 20261205_164826_131_T8_tri_090_r1
+uji          : TRI
+perintah     : TRI 0.900 2.00 3
+waktu        : 2026-12-05 16:48:26
+fs_Hz        : 500.000
+n_sampel     : 3350
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : 701
+refth_count  : -441
+overruns     : 0
+aborted      : 0
+ncol         : 4
+sha256_csv   : 141f8e91dc1fc7453a93ec0c57230bb6cfc41c7a183d943d3037ab371ebbde5e

@@ -1,0 +1,38 @@
+=================================================================
+ DESAIN VARIAN REV5
+=================================================================
+ Plant: ku 4.200  Fk 2.500  beq 1.300  Fs 3.000  Jp 5.8532e-03
+ B3 = 11.633 m/s^2 per duty; a_maks = (ku-Fk)/Mp = 3.434 m/s^2; u0 = 0.714
+ Waktu: 2026-12-01 07:25:39
+
+[1] LQR: kandidat bobot dan sapuan catch kasar
+     #     xm     pm     vm     wm |    ok[%]    maxRe        |K|
+     1   0.12   0.20   0.50   1.00 |     16.6   -3.309     19.532
+     2   0.12   0.20   0.50   3.00 |     16.8   -3.190     17.572
+     3   0.12   0.50   0.50   1.00 |     16.5   -3.478     18.623
+     4   0.12   0.10   0.50   1.00 |     16.8   -2.268     22.291
+  Terpilih: VREV52 (ok 16.8%, maxRe -3.190), K = [-8.333 +14.346 -5.458 +1.936]
+
+[2] SWING-UP: kisi ke x aPump (aPump <= a_maks)
+  kisi 12 titik: ke x aPump(0,9-1,0 a_maks) x xRefMax x wRef
+     ke    aPump xRefMax   wRef |  ok[%]  tMed[s] max|x|[mm]
+    8.0     3.43   0.090   3.50 |    0.0      NaN       90.9
+    8.0     3.43   0.090   4.50 |    0.0      NaN       84.2
+    8.0     3.43   0.090   5.50 |    0.0      NaN       78.0
+    8.0     3.43   0.100   3.50 |    0.0      NaN       99.8
+    8.0     3.43   0.100   4.50 |    0.0      NaN       86.6
+    8.0     3.43   0.100   5.50 |    0.0      NaN       80.5
+   12.0     3.43   0.090   3.50 |    0.0      NaN       91.8
+   12.0     3.43   0.090   4.50 |    0.0      NaN       86.0
+   12.0     3.43   0.090   5.50 |    0.0      NaN       79.4
+   12.0     3.43   0.100   3.50 |    0.0      NaN      100.2
+   12.0     3.43   0.100   4.50 |    0.0      NaN       89.4
+   12.0     3.43   0.100   5.50 |    0.0      NaN       82.4
+  Terpilih: ke 8.0, aPump 3.43 (ok 0.0%, |x| 90.9 mm, t NaN s)
+
+[3] VALIDASI 9 KONDISI AWAL
+  trigger 0/5, tertangkap 0/5, |x| maks fase swing 90.9 mm
+  t_trig per IC: [NaN NaN NaN NaN NaN]
+  gugur rel 0, jatuh 0, tidak tenang 5
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v4\Matlab\lqr_catch\hasil\hasil_lqr_rev5.mat dan D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v4\Matlab\swingup\hasil\desain_swingup_rev5.mat

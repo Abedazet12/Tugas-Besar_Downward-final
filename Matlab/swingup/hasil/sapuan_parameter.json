@@ -1,0 +1,2032 @@
+[
+  [
+    {
+      "uji": "aPump",
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    },
+    {
+      "uji": [
+        2.5,
+        3.5,
+        4.5,
+        5.5,
+        6.5
+      ],
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    }
+  ],
+  [
+    {
+      "uji": "wRef",
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    },
+    {
+      "uji": [
+        1.5,
+        2.5,
+        3.5
+      ],
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    }
+  ],
+  [
+    {
+      "uji": "zRef",
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    },
+    {
+      "uji": [
+        0.4,
+        0.7,
+        1
+      ],
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    }
+  ],
+  [
+    {
+      "uji": "kp",
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    },
+    {
+      "uji": [
+        65,
+        130,
+        260
+      ],
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    }
+  ],
+  [
+    {
+      "uji": "kd",
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    },
+    {
+      "uji": [
+        2,
+        4.03,
+        8
+      ],
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    }
+  ],
+  [
+    {
+      "uji": "ki",
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    },
+    {
+      "uji": [
+        0,
+        0.05,
+        0.15
+      ],
+      "hasil": [
+        {
+          "param": "aPump",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 3,
+          "tMed": 6.0200000000000005,
+          "maxX": 0.082347496562116457
+        },
+        {
+          "param": "aPump",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 8,
+          "tMed": 5.638,
+          "maxX": 0.089814082026838229
+        },
+        {
+          "param": "aPump",
+          "nilai": 4.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "aPump",
+          "nilai": 5.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.8500000000000005,
+          "maxX": 0.099602644768851112
+        },
+        {
+          "param": "aPump",
+          "nilai": 6.5,
+          "nTrig": 0,
+          "nOk": 0,
+          "tMed": null,
+          "maxX": 0.099927512581595712
+        },
+        {
+          "param": "wRef",
+          "nilai": 1.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.902,
+          "maxX": 0.0958528443399563
+        },
+        {
+          "param": "wRef",
+          "nilai": 2.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "wRef",
+          "nilai": 3.5,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.39,
+          "maxX": 0.0875663691735989
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.4,
+          "nTrig": 3,
+          "nOk": 2,
+          "tMed": 5.8340000000000005,
+          "maxX": 0.099975428289130822
+        },
+        {
+          "param": "zRef",
+          "nilai": 0.7,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "zRef",
+          "nilai": 1,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 4.994,
+          "maxX": 0.089658375349493155
+        },
+        {
+          "param": "kp",
+          "nilai": 65,
+          "nTrig": 9,
+          "nOk": 5,
+          "tMed": 5.948,
+          "maxX": 0.090754348369332258
+        },
+        {
+          "param": "kp",
+          "nilai": 130,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kp",
+          "nilai": 260,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.326,
+          "maxX": 0.09368202149578414
+        },
+        {
+          "param": "kd",
+          "nilai": 2,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.054,
+          "maxX": 0.09435900341796373
+        },
+        {
+          "param": "kd",
+          "nilai": 4.03,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "kd",
+          "nilai": 8,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 5.158,
+          "maxX": 0.092882358339626048
+        },
+        {
+          "param": "ki",
+          "nilai": 0,
+          "nTrig": 9,
+          "nOk": 7,
+          "tMed": 5.16,
+          "maxX": 0.0920737189428994
+        },
+        {
+          "param": "ki",
+          "nilai": 0.05,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.282,
+          "maxX": 0.091757458892046367
+        },
+        {
+          "param": "ki",
+          "nilai": 0.15,
+          "nTrig": 9,
+          "nOk": 9,
+          "tMed": 3.14,
+          "maxX": 0.091762084475434547
+        }
+      ],
+      "nIC": 9
+    }
+  ]
+]

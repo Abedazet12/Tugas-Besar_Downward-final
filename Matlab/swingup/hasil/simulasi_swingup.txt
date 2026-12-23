@@ -1,0 +1,70 @@
+=================================================================
+ SIMULASI KASKADE: SWING-UP -> HANDOVER -> LQR
+=================================================================
+ Waktu     : 2026-12-14 18:03:06
+ Parameter : parameter_plant.m (old-v1, sama dengan firmware)
+ Kontroler : salinan firmware (cermin_firmware.m), Ts 2.0 ms, nsub 2
+ Trigger   : |dE|/E* <= 1.0%, |phi| <= 30 deg, phi*phidot <= 0, 2 sampel
+ Batas     : |x| <= 0.100 m (gugur), |phi| > 1.20 rad (jatuh)
+=================================================================
+
+[1] HASIL PER KONDISI AWAL
+  cfg                 #  tTrig   max|x|   max|u|   RMS vx   RMS wp   RMS u(akhir)  ok
+                           [s]     [mm]                    [mm/s] [mrad/s]
+  EST 0 beda hingga   1   3.11     90.9     1.00      3.8    245.1      0.452    1
+  EST 0 beda hingga   2   5.07     88.3     1.00      4.1    241.1      0.451    1
+  EST 0 beda hingga   3   4.32     87.3     1.00      4.1    241.4      0.458    1
+  EST 0 beda hingga   4   3.10     89.0     1.00      3.9    244.9      0.453    1
+  EST 0 beda hingga   5   4.14     90.8     1.00      4.1    240.3      0.454    1
+  EST 0 beda hingga   6   3.28     89.7     1.00      3.7    244.6      0.452    1
+  EST 0 beda hingga   7   5.11     89.1     1.00      4.0    239.2      0.452    1
+  EST 0 beda hingga   8   3.24     91.8     1.00      3.9    246.6      0.459    1
+  EST 0 beda hingga   9   3.16     91.7     1.00      3.9    245.7      0.454    1
+  --> handover 9/9, tertangkap 9/9
+
+  EST 1 ELO baku      1   3.07     91.0     1.00      6.8     46.6      0.170    1
+  EST 1 ELO baku      2   3.14     88.4     1.00      6.8     47.0      0.171    1
+  EST 1 ELO baku      3   5.28     88.3     1.00      7.0     52.3      0.172    1
+  EST 1 ELO baku      4   3.08     89.1     1.00      6.9     47.7      0.171    1
+  EST 1 ELO baku      5   3.08     91.3     1.00      6.9     46.6      0.150    1
+  EST 1 ELO baku      6   3.19     90.1     1.00      6.7     44.4      0.105    1
+  EST 1 ELO baku      7   5.14     89.4     1.00      6.8     50.1      0.140    1
+  EST 1 ELO baku      8   3.21     91.7     1.00      7.1     48.3      0.164    1
+  EST 1 ELO baku      9   3.14     90.9     1.00      7.1     48.3      0.174    1
+  --> handover 9/9, tertangkap 9/9
+
+  EST 1 ELO cepat     1   3.07     90.9     1.00      7.5     45.8      0.141    1
+  EST 1 ELO cepat     2   3.11     88.3     1.00      7.4     45.7      0.150    1
+  EST 1 ELO cepat     3   5.30     87.8     1.00      7.5     50.4      0.135    1
+  EST 1 ELO cepat     4   3.09     89.2     1.00      7.3     44.7      0.150    1
+  EST 1 ELO cepat     5   3.08     91.4     1.00      7.3     44.9      0.142    1
+  EST 1 ELO cepat     6   3.19     90.0     1.00      7.6     45.8      0.144    1
+  EST 1 ELO cepat     7   5.18     89.5     1.00      7.6     50.3      0.155    1
+  EST 1 ELO cepat     8   3.21     91.5     1.00      7.7     47.0      0.143    1
+  EST 1 ELO cepat     9   3.14     90.9     1.00      7.5     46.6      0.156    1
+  --> handover 9/9, tertangkap 9/9
+
+  EST 1 ELO halus     1   3.07     91.1     1.00      5.2     35.0      0.189    1
+  EST 1 ELO halus     2   3.11     88.2     1.00      5.2     34.9      0.186    1
+  EST 1 ELO halus     3   5.27     88.0     1.00      5.4     41.8      0.187    1
+  EST 1 ELO halus     4   3.08     89.2     1.00      5.2     34.9      0.189    1
+  EST 1 ELO halus     5   3.08     91.4     1.00      5.2     35.2      0.187    1
+  EST 1 ELO halus     6   3.19     89.9     1.00      5.3     36.3      0.184    1
+  EST 1 ELO halus     7   5.12     89.4     1.00      5.4     42.5      0.188    1
+  EST 1 ELO halus     8   3.20     91.7     1.00      5.5     36.9      0.186    1
+  EST 1 ELO halus     9   3.14     91.0     1.00      5.3     35.9      0.185    1
+  --> handover 9/9, tertangkap 9/9
+
+[2] RINGKASAN ESTIMATOR (galat RMS seluruh run, terhadap state sebenarnya)
+  cfg                 vx [mm/s]   wp [mrad/s]   u_bal RMS
+  EST 0 beda hingga        3.9        243.2       0.454
+  EST 1 ELO baku           6.9         47.9       0.157
+  EST 1 ELO cepat          7.5         46.8       0.146
+  EST 1 ELO halus          5.3         37.1       0.187
+
+[3] SENSITIVITAS GAIN SWING-UP (EST 0)
+  kasus             handover   max|x| [mm]
+  nominal              9/9         91.8
+  xRefMax 0.060        0/9         72.5
+  xRefMax 0.100        0/9         99.9
+  ke 0.8x              9/9         90.9

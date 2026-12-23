@@ -1,0 +1,15 @@
+run_id       : 20261205_144550_888_C8_p_r1
+uji          : RUN
+perintah     : RUN 0.8 1.0
+waktu        : 2026-12-05 14:45:50
+fs_Hz        : 1000.000
+n_sampel     : 1000
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : -3237
+refth_count  : -137
+overruns     : 0
+aborted      : 0
+ncol         : 4
+ringkas      : #SUM RUN u=0.800 a0=0.483 v_end=0.000 t_rec=1.00 aborted=0
+sha256_csv   : 9835d114b7b5857015382daa48f372f47a9b1ad2a20884c9ab55d1073dccfa57

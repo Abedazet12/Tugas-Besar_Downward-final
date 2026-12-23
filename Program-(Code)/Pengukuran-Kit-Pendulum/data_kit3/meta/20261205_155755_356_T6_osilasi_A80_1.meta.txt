@@ -1,0 +1,14 @@
+run_id       : 20261205_155755_356_T6_osilasi_A80_1
+uji          : REC
+perintah     : REC 30.00 3
+waktu        : 2026-12-05 15:57:55
+fs_Hz        : 500.000
+n_sampel     : 15000
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : 806
+refth_count  : 3
+overruns     : 0
+aborted      : 0
+ncol         : 4
+sha256_csv   : bfb2b03e8ea1d6c5d86d75012d543a408f641df674bf74d2e9d4620b70910e0b

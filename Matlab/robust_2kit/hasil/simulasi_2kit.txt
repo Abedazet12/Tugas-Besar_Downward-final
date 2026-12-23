@@ -1,0 +1,52 @@
+=================================================================
+ SIMULASI KASKADE SATU KONTROLER PADA KIT 2 DAN KIT 3 (PLANT FIT)
+=================================================================
+ Waktu     : 2026-12-11 12:09:04
+ Kontroler : gain_2kit (satu set gain), kontroler_2kit, Pnom nominal fit
+ Plant     : kit2 dan kit3 parameter_plant_2kit (M1 halus, stik mati)
+ Simulasi  : Ts 2 ms, nsub 2, pengukuran terkuantisasi, EST 0
+             horizon 22 s, batas |x| 0.100 m, |phi| jatuh 1.20 rad
+=================================================================
+
+[1] HASIL PER KONDISI AWAL
+  #   kit2: tHand  maxX  phiMin  ok | kit3: tHand  maxX  osc  settle  maxPhi ok
+            [s]   [mm]  [deg]      |        [s]   [mm] [mm]   [s]    [rad]
+   1           NaN    79   41.9   0 |       7.97    79   8.0   2.24   0.028  1
+   2           NaN    80   54.2   0 |       8.41    79   0.7   0.00   0.012  1
+   3           NaN    80   55.2   0 |      10.84    79   4.9   1.06   0.005  1
+   4           NaN    79   55.5   0 |       7.17    79   9.7   1.20   0.033  1
+   5           NaN    79   50.6   0 |       6.57    79  14.0   2.12   0.020  1
+   6           NaN    78   47.7   0 |       9.54    79   3.9   0.61   0.010  1
+   7           NaN    79   41.3   0 |       9.93    79  10.3   2.26   0.031  1
+   8           NaN    78   53.3   0 |       6.67    78   5.5   1.08   0.021  1
+   9           NaN    78   53.9   0 |       5.71    78  11.4   2.53   0.020  1
+
+[2] RINGKASAN PER KIT (median kecuali dinyatakan lain)
+  besaran                    kit2        kit3
+  handover                   0/9        9/9
+  balance berhasil (ok)      0/9        9/9
+  waktu handover               NaN s      7.97 s
+  ekskursi cart maksimum        80 mm       79 mm
+  amplitudo osilasi handover   NaN mm     8.0 mm
+  waktu settle                 NaN s      1.20 s
+  |phi| maks fase balance      NaN rad   0.033 rad
+  RMS duty fase balance        NaN        0.62
+  energi sebenarnya maks      1.00 E*     1.03 E*
+  sudut terdekat ke tegak     41.3 deg     0.0 deg
+  saturasi duty balance          -         15 %
+  ganti tanda duty /detik        -        125
+
+  Riak duty fase balance berasal dari feedforward gesek tanh(v/vs) yang
+  bersifat tanda pada vs 0.0208 m/s dengan Fk/ku = 0.738 (versi awal 0,394).
+  Amplitudo riak ~Fk/ku ada DI DALAM kerucut gesek, jadi cart tidak ikut
+  bergerak (x rms 6.4 mm); tetapi beban duty bolak-balik perlu dinilai di
+  perangkat (pemanasan/penguatan motor).
+
+[3] PEMBANDING DENGAN LOG PERCOBAAN (kontroler versi awal, firmware)
+  Acuan (bandingkan_plant/hasil, 8 log per kit):
+    kit2 tHand 4,55 s, max|x| 80,9 mm, osilasi 19,5 mm, settle 15,4 s, 8/8
+    kit3 tHand 5,15 s, max|x| 77,9 mm, osilasi 28,2 mm, settle 16,2 s, 7/8
+  Simulasi ini (parameter fit, satu gain):
+    kit2 handover 0/9, kit3 handover 9/9.
+  Selisih ini dibahas di hasil/desain_swingup_2kit.txt bagian [4]:
+  pada parameter fit, otoritas kit2 tidak cukup untuk melewati E*.

@@ -1,0 +1,34 @@
+=================================================================
+ DESAIN HUKUM SWING-UP (MODEL ACUAN + PELACAK)
+=================================================================
+ Parameter : parameter_plant.m (old-v1, sama dengan firmware)
+ Waktu     : 2026-12-08 10:11:00
+=================================================================
+
+[1] BESARAN DESAIN
+  B3 nominal (phi = 0/180 deg)  = 15.7203 m/s^2 per duty
+  B3 pada phi = 90 deg          = 11.4598 m/s^2 per duty
+  Gpump = ml*B3 (injeksi energi)= 0.4402 J/(duty.rad)
+  Frekuensi alam pendulum wn    = 8.0297 rad/s (T = 0.782 s)
+  Amplitudo acuan tanpa batas   = 0.0984 m > xRefMax = 0.080 m -> batas aktif
+  Pelacak: bandwidth 45.21 rad/s, redaman 0.70 (target 0,7)
+
+[2] GAIN TERPILIH (sama dengan gain_swingup.m dan firmware)
+  ke = 8.00, ki = 0.050, aPump = 4.50 m/s^2
+  wRef = 2.50 rad/s, zRef = 0.70, xRefMax = 0.080 m, barRef = 0.75
+  kp = 130.0 duty/m, kd = 4.03 duty/(m/s), uSwMax = 1.00
+  kick 0.35 duty x 30 ms, Tramp 0.40 s, IintMax 2.0 J.s
+
+[3] SAPUAN GAIN PADA KASKADE PENUH (9 kondisi awal, EST 0)
+  ke     xRefMax   handover   t median [s]   max|x| [mm]
+   6.4    0.070     9/9         5.53            83.8
+   6.4    0.080     9/9         5.05            90.9
+   6.4    0.090     7/9         5.09           100.0
+   8.0    0.070     9/9         5.36            84.3
+   8.0    0.080     9/9         3.28            91.8
+   8.0    0.090     5/9         5.07           100.0
+   9.6    0.070     9/9         4.39            84.3
+   9.6    0.080     9/9         3.14            92.7
+   9.6    0.090     5/9         4.09           100.0
+
+  Semua kombinasi memakai batas |x| = 0.100 m dan trigger yang sama.

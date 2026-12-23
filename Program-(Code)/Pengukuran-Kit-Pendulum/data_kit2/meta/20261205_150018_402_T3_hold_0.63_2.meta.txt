@@ -1,0 +1,15 @@
+run_id       : 20261205_150018_402_T3_hold_0.63_2
+uji          : HOLD
+perintah     : HOLD 0.770 0.150 0.630 0.40
+waktu        : 2026-12-05 15:00:18
+fs_Hz        : 500.000
+n_sampel     : 375
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : 506
+refth_count  : -193
+overruns     : 0
+aborted      : 0
+ncol         : 4
+ringkas      : #SUM HOLD u_awal=0.770 u_tahan=0.630 t1=0.150 s v_fase_tahan_awal=0.0026 m/s v_akhir=0.0000 m/s aborted=0
+sha256_csv   : f97fb3127c9d3112b786ce738cf206b0e374acc7d04b2015d2eaae82282545bf

@@ -1,0 +1,39 @@
+=================================================================
+ VERIFIKASI FIRMWARE TERHADAP SIMULATOR RUJUKAN
+=================================================================
+ Waktu : 2026-11-29 07:40:21
+ 9 kondisi awal, horizon 14 s, Ts 2.0 ms
+
+ TRIG 0, VISC 1 (bawaan)
+   trigger  rujukan 9/9, salinan double 9/9, salinan float 9/9
+   tangkap  rujukan 9/9, salinan double 9/9, salinan float 9/9  (hasil sama 9/9)
+   salinan double: selisih duty 20 ms pertama 3.0e-06, t trigger maks 64.0 ms
+   selisih > 1e-3 duty muncul pada t = 0.33 s (pembesaran fase pompa)
+   salinan float : selisih t trigger maks 36 ms, median 2 ms
+   |x| maks: rujukan 91.7 mm, double 91.9 mm, float 92.0 mm
+
+ TRIG 0, VISC 0
+   trigger  rujukan 9/9, salinan double 9/9, salinan float 9/9
+   tangkap  rujukan 9/9, salinan double 9/9, salinan float 9/9  (hasil sama 9/9)
+   salinan double: selisih duty 20 ms pertama 0.0e+00, t trigger maks 42.0 ms
+   selisih > 1e-3 duty muncul pada t = 0.50 s (pembesaran fase pompa)
+   salinan float : selisih t trigger maks 68 ms, median 12 ms
+   |x| maks: rujukan 91.8 mm, double 91.8 mm, float 91.7 mm
+
+ TRIG 1, VISC 1
+   trigger  rujukan 9/9, salinan double 9/9, salinan float 9/9
+   tangkap  rujukan 9/9, salinan double 9/9, salinan float 9/9  (hasil sama 9/9)
+   salinan double: selisih duty 20 ms pertama 3.0e-06, t trigger maks 80.0 ms
+   selisih > 1e-3 duty muncul pada t = 0.33 s (pembesaran fase pompa)
+   salinan float : selisih t trigger maks 88 ms, median 8 ms
+   |x| maks: rujukan 91.7 mm, double 91.9 mm, float 92.0 mm
+
+ TRIG 1, VISC 0
+   trigger  rujukan 9/9, salinan double 9/9, salinan float 9/9
+   tangkap  rujukan 9/9, salinan double 9/9, salinan float 9/9  (hasil sama 9/9)
+   salinan double: selisih duty 20 ms pertama 0.0e+00, t trigger maks 62.0 ms
+   selisih > 1e-3 duty muncul pada t = 0.50 s (pembesaran fase pompa)
+   salinan float : selisih t trigger maks 54 ms, median 12 ms
+   |x| maks: rujukan 91.8 mm, double 91.8 mm, float 91.7 mm
+
+ Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil

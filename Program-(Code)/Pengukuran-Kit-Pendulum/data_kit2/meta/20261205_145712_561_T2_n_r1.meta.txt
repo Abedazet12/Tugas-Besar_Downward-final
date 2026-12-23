@@ -1,0 +1,15 @@
+run_id       : 20261205_145712_561_T2_n_r1
+uji          : RAMP
+perintah     : RAMP -1 0.80 0.05
+waktu        : 2026-12-05 14:57:12
+fs_Hz        : 500.000
+n_sampel     : 8400
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : -1298
+refth_count  : -193
+overruns     : 0
+aborted      : 0
+ncol         : 4
+ringkas      : #SUM RAMP u_break=-0.7642 t_motion=15.534 dir=-1 aborted=0
+sha256_csv   : 86c7aa8cb648fd800c2eb346e32d39ac34af5d471c005832d609fa22b7651b43

@@ -1,0 +1,48 @@
+=================================================================
+ VERIFIKASI PLANT VARIAN DENGAN GESEK STATIK
+=================================================================
+ Waktu : 2026-11-30 22:33:01
+ Fs    : 2.0140 N -> u0 = Fs/ku = 0.6976 duty
+ Fk    : 1.5860 N -> Fk/ku = 0.5494 duty
+ Ambang breakaway dengan feedforward: (Fs-Fk)/ku = 0.1483 duty
+ Model cabang lepas: kinetic; vStick = 1.0e-04 m/s
+-----------------------------------------------------------------
+[V1] identitas dengan Fk = Fs = 0 : galat maks 0.00e+00
+
+[V2] cart harus diam bila |F| < Fs
+       u     F [N]    |F|/Fs  max|x| [m]    break max|Freq|
+    0.20     0.577     0.287   0.000e+00        0     0.577
+    0.40     1.155     0.573   0.000e+00        0     1.155
+    0.60     1.732     0.860   0.000e+00        0     1.732
+  Geser maksimum cart: 0.000e+00 m (harus 0); breakaway: 0
+
+[V3/V4] ambang breakaway (pulsa tetap 50 ms dari keadaan diam)
+      u_su |x| 50 ms noFF   |x| 50 ms FF
+      0.20          0.000          2.508
+      0.25          0.000          2.895
+      0.30          0.000          3.293
+      0.35          0.000          3.702
+      0.60          0.000          5.835
+      0.65          0.000          6.272
+      0.70          2.152          6.711
+      0.75          2.516          7.152
+  V3 ambang terukur tanpa FF : 0.6976 duty (teori Fs/ku = 0.6976)
+  V4 ambang terukur dengan FF: 0.1509 duty (teori (Fs-Fk)/ku = 0.1483)
+
+[V5] selama lengket kerja cart nol: dEp/dt = -Bth*w^2 - Tk*w*tanh(w/ws)
+  lengket pada 5000/5000 langkah; dEp = -4.576527e-05 J, W_poros = -4.576527e-05 J
+  galat relatif 7.45e-09; geser cart 0.000e+00 m
+
+[V6] pada |xdot| >= 0,2 m/s (10*vs): galat maks terhadap model nominal 0.00e+00
+
+=================================================================
+ RINGKASAN VERIFIKASI (6/6 lulus)
+=================================================================
+  V1   st_deriv = sw_deriv bila gesek dinonaktifkan (2001 keadaan acak) lulus   galat maks 0.00e+00
+  V2   |F| < Fs: cart tidak bergerak (3 duty, 5 s)                lulus   max|x| = 0.0e+00 m
+  V3   ambang breakaway tanpa feedforward = Fs/ku                 lulus   0.6976 vs 0.6976 duty
+  V4   ambang breakaway dengan FF tanda = (Fs-Fk)/ku              lulus   0.1509 vs 0.1483 duty
+  V5   lengket: dEp/dt = -Bth*w^2 - Tk*w*tanh(w/ws)               lulus   galat rel. 7.4e-09
+  V6   |xdot| >= 10*vs: plant varian = model nominal              lulus   galat maks 0.00e+00
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\stiction\hasil

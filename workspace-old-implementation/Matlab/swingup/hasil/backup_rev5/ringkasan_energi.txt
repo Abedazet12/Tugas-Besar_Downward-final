@@ -1,0 +1,75 @@
+=================================================================
+ VERIFIKASI PERSAMAAN ENERGI DAN HUKUM KENDALI SWING-UP
+=================================================================
+ Konvensi : theta dari vertikal BAWAH (theta = 0 menggantung)
+            phi = theta - pi (phi = 0 tegak), z = [x; phi; xdot; phidot]
+ Waktu    : 2026-11-28 14:09:00
+=================================================================
+
+[E1] DEFINISI ENERGI (persamaan 6-8) DAN KONVENSI SUDUT
+  [LULUS] E1.1   Ep(menggantung) = 0 dan Ep(tegak) = E* = 2mgl
+           Ep(hang) = 0.000e+00 J; Ep(tegak) = 0.549360000 J (2mgl = 0.549360000)
+  [LULUS] E1.2   V = mgl(1-cos theta) identik dengan mgl(1+cos phi), phi = theta-pi
+           max|selisih| = 2.22e-16 J pada 2001 titik
+  [LULUS] E1.3   Ambang 1,0% E* dalam joule
+           1,0% E* = 0.00549 J; defisit awal dari menggantung = 0.54936 J
+    [INFO] E* = 2*mgl = 0.54936 J; mgl = 0.27468 J; Jp = 5.8440e-03 kg.m^2
+    [INFO] Energi acuan potensial di titik menggantung: Ep(theta=0) = 0
+
+[E2] NERACA DAYA ENERGI TOTAL DAN ENERGI PENDULUM
+  [LULUS] E2.1   dE_total/dt = (ku*u - Ff)*xdot - Bth*w^2 - Tk*w*tanh(w/ws)
+           galat relatif maks = 9.66e-16 (2001 keadaan acak)
+  [LULUS] E2.2   dEp/dt = ml*cos(phi)*xddot*phidot - Bth*w^2 - Tk*w*tanh(w/ws)
+           galat relatif maks = 2.63e-16; Ep dihitung dari persamaan (6)
+  [LULUS] E2.3   E_total kekal tetapi Ep berubah bila cart bergerak
+           drift E_total = 7.70e-12; rentang Ep = 0.0146 J
+    [INFO] Suku ml*cos(phi)*xddot*phidot adalah kerja yang dilakukan poros
+           yang bergerak; suku inilah yang dipakai untuk memompa energi.
+
+[E3] LAJU INJEKSI ENERGI OLEH DUTY
+    [INFO] B(3) = Jp*ku/Delta = 15.72031 m/s^2 per duty (tabel 3 dokumen LQR)
+    [INFO] massa efektif cart dilihat poros Delta/Jp = 0.36085 kg (Mp = 0.495 kg)
+    [INFO] Gpump = ml*B(3) = 0.44017 J/s per duty per (rad/s)
+  [LULUS] E3.1   Gpump = ml*Jp*ku/Delta = ml*B(3)
+           Gpump = 0.44017 J/(duty.rad/s); perkiraan ku/Mp memberi 0.32087
+  [LULUS] E3.2   dEp/dt = [ml*Jp*ku*u*w*cos(phi) + suku kopling]/Delta(phi)
+           galat relatif maks = 5.33e-16 (tanpa gesekan, 2001 titik); Delta(phi) berkisar 2.1088e-03..2.8928e-03
+  [LULUS] E3.3   dEp/dt / (u*w*cos(phi)) = Gpump di phi = 0 dan phi = +-pi
+           rasio = 0.440169 / 0.440169 / 0.440169 (Gpump = 0.440169); galat 2.2e-16
+  [LULUS] E3.4   Sign(u*w*cos(phi)) = sign(dEp/dt): +ke menaikkan Ep
+           delta Ep 50 ms: +ke +3.06e-05 J, -ke -3.65e-04 J
+    [INFO] Maka u = +ke*dE*w*cos(phi) dengan dE = E*-Ep menaikkan energi,
+           sesuai persamaan (7.32) sumber; tanda sebaliknya akan melemahkan.
+
+[E4] PERSAMAAN (9) ORBIT HETEROCLINIC DAN (10) SUDUT BERHENTI
+  [LULUS] E4.1   Persamaan (10): 1-cos(phi_st) = dE/mgl (poros terkunci)
+           max|selisih| = 3.1e-07 rad (0.00 derajat) atas 7 defisit
+  [LULUS] E4.2   Persamaan (9): orbit invarian dan cocok dengan tabel 10 dokumen LQR
+           drift Ep di orbit = 2.1e-10; max|phidot_het - tabel 10| = 0.005 rad/s
+
+[E5] HUKUM KENDALI (7.32) PADA KONVENSI theta = 0 DI BAWAH
+  [LULUS] E5.1   u_phi = (ke*dE+ki*I)*phidot*cos(phi) identik dengan -(...)*thetadot*cos(theta)
+           max|selisih| = 1.11e-16 duty atas 18025 titik
+  [LULUS] E5.2   cos(phi) = -cos(theta) sehingga tanda hukum berbalik di koordinat theta
+           max|cos(phi)+cos(theta)| = 1.67e-16
+  [LULUS] E5.3   Hukum dengan tanda salah (tanpa flip konvensi) melemahkan energi
+           delta Ep 50 ms: tanda benar +2.28e-04 J, tanda tanpa flip -7.65e-04 J
+
+=================================================================
+ RINGKASAN: 15 LULUS, 0 GAGAL dari 15 pemeriksaan
+=================================================================
+  [LULUS] E1.1   Ep(menggantung) = 0 dan Ep(tegak) = E* = 2mgl
+  [LULUS] E1.2   V = mgl(1-cos theta) identik dengan mgl(1+cos phi), phi = theta-pi
+  [LULUS] E1.3   Ambang 1,0% E* dalam joule
+  [LULUS] E2.1   dE_total/dt = (ku*u - Ff)*xdot - Bth*w^2 - Tk*w*tanh(w/ws)
+  [LULUS] E2.2   dEp/dt = ml*cos(phi)*xddot*phidot - Bth*w^2 - Tk*w*tanh(w/ws)
+  [LULUS] E2.3   E_total kekal tetapi Ep berubah bila cart bergerak
+  [LULUS] E3.1   Gpump = ml*Jp*ku/Delta = ml*B(3)
+  [LULUS] E3.2   dEp/dt = [ml*Jp*ku*u*w*cos(phi) + suku kopling]/Delta(phi)
+  [LULUS] E3.3   dEp/dt / (u*w*cos(phi)) = Gpump di phi = 0 dan phi = +-pi
+  [LULUS] E3.4   Sign(u*w*cos(phi)) = sign(dEp/dt): +ke menaikkan Ep
+  [LULUS] E4.1   Persamaan (10): 1-cos(phi_st) = dE/mgl (poros terkunci)
+  [LULUS] E4.2   Persamaan (9): orbit invarian dan cocok dengan tabel 10 dokumen LQR
+  [LULUS] E5.1   u_phi = (ke*dE+ki*I)*phidot*cos(phi) identik dengan -(...)*thetadot*cos(theta)
+  [LULUS] E5.2   cos(phi) = -cos(theta) sehingga tanda hukum berbalik di koordinat theta
+  [LULUS] E5.3   Hukum dengan tanda salah (tanpa flip konvensi) melemahkan energi

@@ -1,0 +1,31 @@
+=================================================================
+ ROBUSTNESS DESAIN LQR TERHADAP KETIDAKPASTIAN PARAMETER
+=================================================================
+ Waktu      : 2026-12-08 10:47:10
+ K (beku)   : [-8.3333 +13.5843 -5.2360 +1.8313 ]
+ Sampel     : 150 per skala; sebaran uniform pada batas di bawah
+ Ketidakpastian (1x): ku 5%  beq 10%  Fk 10%  Fs 10%  Jp 2%  Bth 15%  Tk 15%  m 2%  Mp 2%  l 1%  
+ Kotak uji  : |phi| <= 30 deg, |dE|/E* <= 1%, arah naik (91 titik)
+=================================================================
+
+[SKALA 1x]
+  Stabilitas linear closed-loop : 150/150 sampel stabil
+  Titik kotak tertangkap        : min 100.0%, median 100.0%, max 100.0%
+  Sampel dengan >= 90% titik    : 150/150
+  Sampel dengan 100% titik      : 150/150
+  Ekskursi cart maks            : 82.5 mm (batas 100 mm)
+  Duty maksimum                 : 1.00
+
+[SKALA 2x]
+  Stabilitas linear closed-loop : 150/150 sampel stabil
+  Titik kotak tertangkap        : min 7.7%, median 100.0%, max 100.0%
+  Sampel dengan >= 90% titik    : 128/150
+  Sampel dengan 100% titik      : 128/150
+  Ekskursi cart maks            : 92.7 mm (batas 100 mm)
+  Duty maksimum                 : 1.00
+
+=================================================================
+ RINGKASAN
+=================================================================
+ Kesimpulan 1x: 150/150 stabil, kotak handover min 100.0% (median 100.0%)
+ Kesimpulan 2x: 150/150 stabil, kotak handover min 7.7% (median 100.0%)

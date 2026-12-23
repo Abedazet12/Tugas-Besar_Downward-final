@@ -1,0 +1,123 @@
+=================================================================
+ VERIFIKASI MODEL INVERTED PENDULUM TANPA KONTROLER
+ EL4031 Sistem Kendali Multivariabel - Tugas Besar Kit 2
+=================================================================
+ Konvensi : theta dari vertikal bawah, upright theta = pi
+            phi = theta - pi, z = [x; phi; xdot; phidot]
+ Parameter: dokumen old-v1 / firmware (tidak difit ulang di sini)
+ Waktu    : 2026-12-08 08:08:49
+=================================================================
+
+[1] PARAMETER DAN MATRIKS LINEAR
+  [LULUS] C1.1 Delta = Mp*Jp-(ml)^2 > 0                            Delta = 2.108780e-03 kg^2.m^2
+  [LULUS] C1.2 u0 = Fs/ku konsisten dengan laporan                 u0 = 0.6993 (laporan 0.6990)
+    [INFO] Jp = 5.844000e-03 kg.m^2; batang homogen mL^2/3 = 5.973333e-03 (selisih -2.2%)
+    [INFO] Mp = 0.495 kg (M+m = 0.495); Jm/r^2 diabaikan
+    [INFO] Fk = 2.235 N, beq = 0.970 N.s/m, Fs = 3.967 N
+    [INFO] Gesek poros: Tk = 1.5167e-03 N.m, ws = 0.020 rad/s (Tk/ws = 0.0758 N.m.s/rad)
+  [LULUS] C1.3 Parameter = dokumen old-v1 (< 0,5%, pembulatan)     selisih rel. terbesar 2.23e-03 pada Fk
+
+    State-space linear z = [x; phi; xdot; phidot] (z_dot = A z + B u):
+      A =
+          +0.00000   +0.00000   +1.00000   +0.00000
+          +0.00000   +0.00000   +0.00000   +1.00000
+          +0.00000   +3.64715   -2.68813   -0.00257
+          +0.00000  +64.47643  -12.87948   -0.04549
+      B = [+0.00000; +0.00000; +15.72031; +75.31976]
+      C = [x; phi] =
+          +1.00000   +0.00000   +0.00000   +0.00000
+          +0.00000   +1.00000   +0.00000   +0.00000
+      D = [+0.0; +0.0]
+
+[2] VERIFIKASI RUMUS LINEARISASI
+  [LULUS] C2.1 Benchmark dokumen (M=0,5; m=0,2; I=0,006; l=0,3)    max|selisih| = 4.55e-05 (acuan 4 desimal)
+  [LULUS] C2.2 Jacobian numerik = A,B analitik (upright)           max|selisih| = 1.78e-15
+
+[3] ANALISIS KUTUB MODEL LINEAR (tanpa gesek Coulomb)
+    Kutub upright :  +0.000  +7.723  -8.540  -1.916
+                         Re         Im     zeta  wn[rad/s]
+                    +0.0000    +0.0000   -0.000     0.0000
+                    +7.7225    +0.0000   -1.000     7.7225
+                    -8.5405    +0.0000    1.000     8.5405
+                    -1.9157    +0.0000    1.000     1.9157
+  [LULUS] C3.1 Kutub tak teredam = +-sqrt(Mp*mgl/Delta)            |Re| = 8.029721 vs 8.029721 rad/s (galat 2.2e-16)
+  [LULUS] C3.2 Upright tidak stabil (ada kutub Re > 0)             max Re = +7.7225 1/s (tau = 0.129 s)
+  [LULUS] C3.3 Hanging stabil & frekuensi = sqrt(Mp*mgl/Delta)     max Re = 0.00e+00, omega = 8.029721 vs 8.029721 rad/s
+    Kutub hanging :  +0.000  -0.366+7.935i  -0.366-7.935i  -2.002
+                         Re         Im     zeta  wn[rad/s]
+                    +0.0000    +0.0000   -0.000     0.0000
+                    -0.3657    +7.9352    0.046     7.9436
+                    -0.3657    -7.9352    0.046     7.9436
+                    -2.0023    +0.0000    1.000     2.0023
+    [INFO] Kutub upright dengan gesek Coulomb (Fk+Tk): max Re = +2.9474 1/s (nominal +7.7225)
+    [INFO] A,B nominal tidak memuat Fk/Tk (dokumen bagian 7.1);
+           Jacobian dengan gesek aktif menyimpang 1.48e+03 dari A,B.
+
+[4] PERBANDINGAN NONLINIER vs LINEAR (tanpa gesek Coulomb)
+    phi0[mrad] :       10       50      200 | 1 (uji halus)
+    galat rel. : 3.73e-05 9.29e-04 1.43e-02 | 1.36e-05
+  [LULUS] C4.1 Galat nonlinier-linear < 0,1% pada phi0=1 mrad      galat = 1.36e-05
+  [LULUS] C4.2 Galat tumbuh kuadratik thd amplitudo                rasio galat (200/10 mrad) = 384 (teori ~400)
+    [INFO] Linearisasi sah untuk |phi| kecil; galat ~ C*phi0^2.
+
+[5] KONSERVASI ENERGI (tanpa redaman & tanpa gesekan, u = 0)
+  [LULUS] C5.1 Energi total kekal (drift < 0,1%)                   drift maks = 1.50e-11, E0 = 0.01169 J
+    [INFO] Uji ini memakai beq = Bth = 0 (sistem konservatif);
+           redaman beq/Bth membuat energi turun monoton (bukan uji).
+
+[6] HUKUM GESEK CART
+  [LULUS] C6.1 F(-v) = -F(v) dan |F| -> Fk (v >> vs)               asimetri = 0.0e+00, F(1 m/s)/Fk = 1.000000
+  [LULUS] C6.2 Linearisasi v->0: F = (Fk/vs)*v                     rasio = 0.999167; Fk/vs = 111.75 N.s/m
+    [INFO] Fk/vs = 111.75 N.s/m jauh di atas beq = 0.970 N.s/m;
+           model linear dokumen TIDAK memuat gesek Coulomb, jadi
+           linearisasi penuh di v=0 akan jauh lebih teredam.
+
+[7] RESPONS CART TERHADAP DUTY (tanpa gesek Coulomb)
+  [LULUS] C7.1 v_ss = ku*u/beq adalah kesetimbangan eksak          simpangan rel. maks = 0.0e+00 (5 s)
+    u[duty]  :     0.005     0.010     0.020     0.050
+    v_ss sim :    0.0292    0.0585    0.1170    0.2925 m/s
+    v_ss teori ku*u/beq:    0.0292    0.0585    0.1170    0.2924 m/s
+  [LULUS] C7.2 v akhir step mendekati v_ss (< 0,1%)                galat rel. maks = 1.8e-04 (osilasi sisa pendulum)
+
+[8] KONVERGENSI INTEGRATOR RK4
+  [LULUS] C8.1 Orde konvergensi RK4 ~ 4                            orde terestimasi = 3.79
+  [LULUS] C8.2 Hasil dt=1 ms vs dt=0,25 ms sama (< 1e-4 rad)       max|selisih phi| = 6.40e-11 rad
+
+[9] TORSI GESEK KERING POROS (Tk = 1.5167e-03 N.m, ws = 0.020 rad/s)
+  [LULUS] C9.1 Torsi poros simetris dan |T| -> Tk (|w| >> ws)      asimetri = 0.0e+00, T(1 rad/s)/Tk = 1.000000
+  [LULUS] C9.2 Linearisasi w->0: T = (Tk/ws)*w                     rasio = 0.999167; Tk/ws = 0.0758 N.m.s/rad
+    [INFO] Tk/ws = 0.0758 N.m.s/rad vs Bth = 1.94e-04 -> rasio 391;
+           angka ini artefak regularisasi tanh, bukan linearisasi fisik.
+  [LULUS] C9.3 Tk meredam ayunan: deltaA = 2*Tk/(mgl) per 1/2 siklus simulasi 0.01109 vs teori 0.01109 rad (galat -0.0%)
+  [LULUS] C9.4 Dengan Tk berhenti; tanpa Tk tetap berayun          |w| akhir = 1.3e-13 rad/s; amplitudo tanpa Tk = 0.200 rad
+  [LULUS] C9.5 Tk tidak mengubah kesetimbangan cart v_ss           simpangan rel. maks = 0.0e+00 (5 s, u=0,05)
+
+=================================================================
+ RINGKASAN VERIFIKASI: 22 LULUS, 0 GAGAL (dari 22 pemeriksaan)
+=================================================================
+  [LULUS] C1.1 Delta = Mp*Jp-(ml)^2 > 0
+  [LULUS] C1.2 u0 = Fs/ku konsisten dengan laporan
+  [LULUS] C1.3 Parameter = dokumen old-v1 (< 0,5%, pembulatan)
+  [LULUS] C2.1 Benchmark dokumen (M=0,5; m=0,2; I=0,006; l=0,3)
+  [LULUS] C2.2 Jacobian numerik = A,B analitik (upright)
+  [LULUS] C3.1 Kutub tak teredam = +-sqrt(Mp*mgl/Delta)
+  [LULUS] C3.2 Upright tidak stabil (ada kutub Re > 0)
+  [LULUS] C3.3 Hanging stabil & frekuensi = sqrt(Mp*mgl/Delta)
+  [LULUS] C4.1 Galat nonlinier-linear < 0,1% pada phi0=1 mrad
+  [LULUS] C4.2 Galat tumbuh kuadratik thd amplitudo
+  [LULUS] C5.1 Energi total kekal (drift < 0,1%)
+  [LULUS] C6.1 F(-v) = -F(v) dan |F| -> Fk (v >> vs)
+  [LULUS] C6.2 Linearisasi v->0: F = (Fk/vs)*v
+  [LULUS] C7.1 v_ss = ku*u/beq adalah kesetimbangan eksak
+  [LULUS] C7.2 v akhir step mendekati v_ss (< 0,1%)
+  [LULUS] C8.1 Orde konvergensi RK4 ~ 4
+  [LULUS] C8.2 Hasil dt=1 ms vs dt=0,25 ms sama (< 1e-4 rad)
+  [LULUS] C9.1 Torsi poros simetris dan |T| -> Tk (|w| >> ws)
+  [LULUS] C9.2 Linearisasi w->0: T = (Tk/ws)*w
+  [LULUS] C9.3 Tk meredam ayunan: deltaA = 2*Tk/(mgl) per 1/2 siklus
+  [LULUS] C9.4 Dengan Tk berhenti; tanpa Tk tetap berayun
+  [LULUS] C9.5 Tk tidak mengubah kesetimbangan cart v_ss
+
+ Berkas keluaran: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-final\Matlab\verifikasi_model\hasil
+ Status: SEMUA PEMERIKSAAN LULUS
+=================================================================

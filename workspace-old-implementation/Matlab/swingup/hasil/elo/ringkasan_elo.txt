@@ -1,0 +1,77 @@
+Gain swing-up dimuat dari D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil\desain_swingup.mat
+=================================================================
+ BANDING VARIAN PARAMETER OBSERVER ELO
+=================================================================
+ Waktu    : 2026-11-29 13:26:50
+ Varian   : baku | cepat | halus
+ Data     : Ts = 2.0 ms, kuantisasi encoder aktif, xpc = 41.67 um, thpc = 1.571 mrad
+ Model    : 24.2.0.2712019 (R2024b)
+
+[1] DESAIN OBSERVER: L = kgain * L_Riccati(Q,R)
+  varian  qscale  kgain    L(1,1)    L(2,2)    L(3,1)    L(4,2)    rhoUp rhoPhiMax tauDom[ms] sgQw[mrad/s]
+  baku     10.00   1.00     0.777     0.337    246.29     34.16   0.8551    0.8446      12.77     22.92
+  cepat     5.00   1.70     1.212     0.497    335.32     42.48   0.7669    0.7578       7.54     24.13
+  halus     0.15   1.30     0.515     0.175     63.66      6.35   0.9150    0.9033      22.51      5.26
+
+  Matriks gain (baris = [x; phi; xdot; phidot], kolom = [x_meas; phi_meas]):
+  L(baku) = ...
+           0.7769      -0.0000
+          -0.0087       0.3371
+         246.2889       0.0020
+          -9.3419      34.1611
+  L(cepat) = ...
+           1.2122      -0.0000
+          -0.0155       0.4967
+         335.3205       0.0034
+         -14.6323      42.4832
+  L(halus) = ...
+           0.5153      -0.0000
+          -0.0074       0.1754
+          63.6558       0.0032
+          -6.0780       6.3467
+  rhoPhi = radius spektral maksimum gain tetap pada sapuan phi 0..180 deg.
+  sgQw   = simpangan baku galat phidot tunak akibat derau kuantisasi encoder.
+
+[2] KONVERGENSI GALAT ESTIMASI (observer terbuka, plant diam di titik menggantung)
+  galat awal: xdot = 0,30 m/s ; phidot = 0,60 rad/s
+  varian    T5[ms]    T2[ms]    puncak    IAE[-]   galatAkhir
+  baku        40.0      42.0     1.157     0.013     1.22e-05
+  cepat       22.0      34.0     1.145     0.012     1.22e-05
+  halus       54.0     100.0     1.475     0.039     1.21e-05
+  T5/T2 = waktu sampai ||e||_inf turun (dan tetap) di bawah 5%/2% galat awal;
+  puncak = max||e||_inf / ||e_0||_inf (lonjakan sebelum meredam);
+  IAE = Ts*sum(||e||_inf)/||e_0||_inf (galat terintegrasi, tanpa satuan).
+
+[3] KASKADE TERTUTUP: 9 KONDISI AWAL, PLANT + KONTROLER
+  9 kondisi awal; fase: kick -> swing-up -> handover -> LQR (Tend = 6.0 s)
+
+  varian  trig   ok tTrig[s] rmsE3mm/s rmsE4mr/s   sdE4bal       duR   dEtr[%]   maxXsw
+  baku       9    9     5.29      4.37     24.62     37.45    0.0862     0.224     91.7
+  cepat      9    9     5.31      5.18     24.47     37.11    0.1197     0.161     91.7
+  halus      9    9     5.27      0.96      5.50      9.82    0.0210     0.035     91.7
+  tanpa      9    9     5.27         -         -         -         -         -     91.7
+  rmsE3sw/rmsE4sw = galat RMS estimasi kecepatan cart/sudut selama swing-up;
+  sdE4bal = simpangan baku galat phidot selama fase balance (derau);
+  duR = RMS kenaikan duty per sampel selama balance (kekasaran duty);
+  dEtr = galat |dE|/E* terbesar saat handover, estimasi vs keadaan sebenarnya.
+
+  Uji ketidakcocokan: gesek Coulomb plant +20% (model ELO/kendali tetap nominal)
+  varian  trig   ok     rmsE3     rmsE4    maxXsw
+  baku       9    8      4.31     24.11      91.0
+  cepat      9    8      5.39     25.17      91.0
+  halus      9    9      0.98      5.37      91.2
+
+[4] PETA PARETO (qscale, kgain): T5 versus lantai derau phidot
+  60 titik desain. Titik varian:
+  varian  qscale  kgain    T5[ms] sgQw[mrad/s]
+  baku     10.00   1.00      40.0        22.92
+  cepat     5.00   1.70      22.0        24.13
+  halus     0.15   1.30      54.0         5.26
+  Keluarga Riccati murni (kgain = 1): T5 minimum 32.0 ms pada qscale = 20.00 (lantai derau 30.11 mrad/s).
+  Seluruh grid               : T5 minimum 18.0 ms pada qscale = 10.00, kgain = 2.00 (lantai derau 35.77 mrad/s).
+  Uji kaskade titik tercepat grid: trigger 9/9, tangkap 5/9 (duR 0.2217, sdE4bal 52.67 mrad/s).
+  Varian cepat sengaja tidak diambil di titik itu: kegagalan tangkap
+  (kriteria diam tabel 2) naik karena derau estimasi masuk ke hukum LQR.
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil\elo
+Gambar: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil\fig

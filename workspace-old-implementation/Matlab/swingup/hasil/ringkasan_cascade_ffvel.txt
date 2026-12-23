@@ -1,0 +1,31 @@
+Gain desain swing-up dimuat dari D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil\desain_swingup.mat (hukum sama, FF = vel)\n=================================================================
+ KASKADE - FEEDFORWARD SWING-UP BERBASIS KECEPATAN
+=================================================================
+ Waktu : 2026-11-29 02:21:57
+ Gain  : ke = 8.00, ki = 0.050, aPump = 4.50, xRefMax = 0.080, kp = 130, kd = 4.03
+ u_ff  : (Fk/ku)*tanh(xdot/vs) + (beq/ku)*xdot   [persamaan (15)]
+=================================================================
+
+[1] HASIL PER KONDISI AWAL
+    #  tTrig  dEest% dEtrue%    phi   x[mm]    xdot      u   ok
+    1   6.10   0.968   1.040   25.6   -29.4   0.032   0.42    1
+    2   6.07   0.949   1.056   27.5   -29.5   0.032   0.42    1
+    3   5.18   0.946   0.987   28.9   -25.8   0.021   0.39    1
+    4   6.09   0.833   0.930   28.6    29.2  -0.023  -0.41    1
+    5   5.01   0.938   1.069   27.3   -26.4   0.023   0.39    1
+    6   5.15   0.940   1.074   25.8   -26.4   0.022   0.40    1
+    7      -       -       -      -       -       -      -    0
+    8      -       -       -      -       -       -      -    0
+    9   6.08   0.930   1.011   28.4   -29.4   0.021   0.41    1
+  Trigger 7/9 (78%), tertangkap tabel 2 7/9 (78%)
+  |dE|/E* maks 0.968%, median 0.940% (estimasi)
+  |phi| maks 28.9 deg, median 27.5 deg
+  |x| maks 29.5 mm; |xdot| maks 0.032 m/s
+  Tiga syarat 6.1 78%; kotak tabel 14 78%
+  |u| maks 1.00; rms duty fase swing 0.365
+
+[2] PEMBANDING: VARIAN TANDA SINYAL KENDALI
+  tanda sinyal: trigger 100%, tertangkap 100%, |dE| maks 0.900%, |phi| median 29.4 deg, t_h 3.14 s
+  kecepatan   : trigger 78%, tertangkap 78%, |dE| maks 0.968%, |phi| median 27.5 deg, t_h 6.07 s
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil

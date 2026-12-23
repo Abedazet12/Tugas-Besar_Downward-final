@@ -1,0 +1,42 @@
+kind=cl
+t_modality=biner 40 bita
+test=CL
+fs=100.000 n=3053
+pdmMode=1 fpdm=2000 clmode=0
+tdec=5.000
+cfg=#CFG trig=0 visc=0 kick=1 bail=1 est=3 pdm=1 clmode=0 xpc=4.16666662e-05 thpc=0.00157079636 xlim=0.130 umax=1.000 dir=-1 baud=115200 tdec=5 fsol=500 olmax=0 prapos=1 fw=4.2-olcl-timer
+#GAIN ke=8.0000 ki=0.0500 apump=4.500 xref=0.0800 kp=130.00 kd=4.030 ff=1.20
+#BAIL on=1 dethr=0.0100 xbail=0.105 phibail=1.050 phire=0.450 N=150
+#ELO varian=baku qscale=10.00 kgain=1.00 L31=246.289 L42=34.161
+#EST est=3 (ELO, model memakai duty TEREALISASI)
+#CLMODE clmode=0 (kick + swing-up + handover + balance)
+#PDM pdm=1 (duty +-amp, rata-rata = u) amp=1.000 fpdm=2000 (2.0 kHz, timer-ISR, hanya fase balance)
+#OL fsol=500 olmax=0 prapos=1 xstart=nan
+#REF x_count=384 x_ref=384 x_ok=1 th_count=-16001 th_ref=-16001 th_ok=1
+#RUN armed=0 tick=15264 overrun=0 drop=0
+#POS x=0.00000 m th=0.00000 rad phi=-3.1416 rad (-180.0 deg) u=0.000
+#CFG trig=0 visc=0 kick=1 bail=1 est=3 pdm=1 clmode=0 xpc=4.16666662e-05 thpc=0.00157079636 xlim=0.130 umax=1.000 dir=-1 baud=115200 tdec=5 fsol=500 olmax=0 prapos=1 fw=4.2-olcl-timer
+#GAIN ke=8.0000 ki=0.0500 apump=4.500 xref=0.0800 kp=130.00 kd=4.030 ff=1.20
+#BAIL on=1 dethr=0.0100 xbail=0.105 phibail=1.050 phire=0.450 N=150
+#ELO varian=baku qscale=10.00 kgain=1.00 L31=246.289 L42=34.161
+#EST est=3 (ELO, model memakai duty TEREALISASI)
+#CLMODE clmode=0 (kick + swing-up + handover + balance)
+#PDM pdm=1 (duty +-amp, rata-rata = u) amp=1.000 fpdm=2000 (2.0 kHz, timer-ISR, hanya fase balance)
+#OL fsol=500 olmax=0 prapos=1 xstart=nan
+#REF x_count=384 x_ref=384 x_ok=1 th_count=-16001 th_ref=-16001 th_ok=1
+#RUN armed=0 tick=15264 overrun=0 drop=0
+#POS x=0.00000 m th=0.00000 rad phi=-3.1416 rad (-180.0 deg) u=0.000
+#CFG trig=0 visc=0 kick=1 bail=1 est=3 pdm=1 clmode=0 xpc=4.16666662e-05 thpc=0.00157079636 xlim=0.130 umax=1.000 dir=-1 baud=115200 tdec=5 fsol=500 olmax=0 prapos=1 fw=4.2-olcl-timer
+#GAIN ke=8.0000 ki=0.0500 apump=4.500 xref=0.0800 kp=130.00 kd=4.030 ff=1.20
+#BAIL on=1 dethr=0.0100 xbail=0.105 phibail=1.050 phire=0.450 N=150
+#ELO varian=baku qscale=10.00 kgain=1.00 L31=246.289 L42=34.161
+#EST est=3 (ELO, model memakai duty TEREALISASI)
+#CLMODE clmode=0 (kick + swing-up + handover + balance)
+#PDM pdm=1 (duty +-amp, rata-rata = u) amp=1.000 fpdm=2000 (2.0 kHz, timer-ISR, hanya fase balance)
+#OL fsol=500 olmax=0 prapos=1 xstart=nan
+#REF x_count=384 x_ref=384 x_ok=1 th_count=-16001 th_ref=-16001 th_ok=1
+#RUN armed=0 tick=15264 overrun=0 drop=0
+#POS x=0.00000 m th=0.00000 rad phi=-3.1416 rad (-180.0 deg) u=0.000
+#OK tdec=5
+#OK telemetri 0
+

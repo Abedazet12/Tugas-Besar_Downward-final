@@ -1,0 +1,59 @@
+=================================================================
+ PEMERIKSAAN ISU IMPLEMENTASI (filter kecepatan, FF, PDM)
+=================================================================
+ K = [-8.3333 13.5843 -5.2360 1.8313], Ts = 2 ms
+ Waktu: 2026-11-30 22:26:28
+
+[1] EFEK FILTER KECEPATAN PADA LOOP LQR
+  Kutub tanpa filter:  -13.487+3.340j  -13.487-3.340j  -3.320+2.283j  -3.320-2.283j
+  tau              max Re        kutub dominan
+      5.0 ms      -3.7249   -3.725+2.435j
+     10.0 ms      -4.1134   -4.113+3.042j
+     20.0 ms      -3.4384   -3.438+0.000j
+     40.0 ms      -2.7015   -2.702+0.000j
+     80.0 ms      -1.8673   -1.867+4.742j
+  Margin tunda (loop L = K(sI-A)^-1 B):
+    |L|=1 pada 27.57 rad/s, fase -111.7 deg -> 43.3 ms
+  Galat Ep bila phi kini tetapi phidot tertunda 10 ms (phidd=75, phidot=2.0):
+    dEp = Jp*phidot*phidd*dtau = 0.0088 J = 1.60% E*
+
+[2] DAERAH CATCH GRID KASAR (861 kondisi awal)
+  kasus                                 tangkap     luas   ripple
+  FF xdot (pers. 15), kontinu             13.9%     1.50   0.0025
+  FF xdot, filter 20 ms                    0.1%     0.01   0.0050
+  FF tanda-u (Fk), kontinu                13.9%     1.50   0.0019
+  FF tanda-u (Fs), kontinu                13.9%     1.50   0.0017
+  FF tanda-u (Fs), filter 20 ms           13.9%     1.50   0.0021
+  FF tanda-u (Fs), PDM 20 ms              13.9%     1.50   0.0010
+  FF xdot + breakaway, kontinu            13.9%     1.50   0.0022
+  FF xdot + breakaway, PDM 20 ms           0.1%     0.01   0.0035
+  FF tanda-u (Fs), bitstream 2 ms         13.9%     1.50   0.0011
+  tanpa FF, kontinu                        0.1%     0.01   0.0152
+  tanpa FF, PDM 20 ms                      0.1%     0.01   0.0152
+
+  PDM dengan periode lain (FF tanda-u Fs):
+    T= 20.0 ms (50.0 Hz): tangkap  13.9%, luas  1.50
+    T= 40.0 ms (25.0 Hz): tangkap  13.9%, luas  1.50
+    T=100.0 ms (10.0 Hz): tangkap  13.9%, luas  1.50
+
+[3] RIPPLE xdot PADA KEADAAN TENANG (phi0 = 0,05 rad, 1,5 s terakhir)
+  FF xdot (pers. 15), kontinu          0.0185 m/s
+  FF tanda-u (Fk), kontinu             0.0134 m/s
+  FF tanda-u (Fs), kontinu             0.0118 m/s
+  FF tanda-u (Fs), PDM 20 ms           0.0077 m/s
+  FF xdot + breakaway, kontinu         0.0151 m/s
+
+[4] DIAGNOSA SATU KASUS MUDAH (phi0 = 0,05 rad, cart diam di tengah)
+  FF xdot (pers. 15), kontinu          ok=1  tSettle= 0.70 s  x akhir=+0.0003 m  ripple=0.0185
+  FF tanda-u (Fs), kontinu             ok=1  tSettle= 0.37 s  x akhir=+0.0033 m  ripple=0.0118
+  FF tanda-u (Fs), PDM 20 ms           ok=1  tSettle= 0.91 s  x akhir=-0.0020 m  ripple=0.0077
+  FF tanda-u (Fs), bitstream 2 ms      ok=1  tSettle= 0.82 s  x akhir=+0.0009 m  ripple=0.0082
+
+[5] PENGARUH LEBAR BAND KEKALMIAN PADA PDM
+  band longgar: |x|<=0.10 m, |phi|<=0.034 rad, |xdot|<=0.10 m/s, |phidot|<=0.20 rad/s
+  FF xdot (pers. 15), kontinu          band sempit  13.9%, band longgar  13.9%
+  FF tanda-u (Fs), kontinu             band sempit  13.9%, band longgar  13.9%
+  FF tanda-u (Fs), PDM 20 ms           band sempit  13.9%, band longgar  13.9%
+  FF tanda-u (Fs), bitstream 2 ms      band sempit  13.9%, band longgar  13.9%
+  tanpa FF, kontinu                    band sempit   0.1%, band longgar   0.1%
+  tanpa FF, PDM 20 ms                  band sempit   0.1%, band longgar   0.1%

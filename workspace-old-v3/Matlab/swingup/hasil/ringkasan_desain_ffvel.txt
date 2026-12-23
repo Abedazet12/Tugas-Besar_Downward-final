@@ -1,0 +1,45 @@
+=================================================================
+ DESAIN KONTROLER SWING-UP - FEEDFORWARD BERBASIS KECEPATAN
+=================================================================
+ Waktu : 2026-11-28 15:35:10
+ u_ff  = (Fk/ku)*tanh(xdot_hat/vs) + (beq/ku)*xdot_hat
+ Dead band: cart bergerak bila |u_su| > Fk/ku = 0.3940 duty
+ ELO   : rho = 0.8551, sigma_phidot = 42.2 mrad/s
+=================================================================
+
+[1] TAHAP 1: gain energi (ke, ki); kc = 0.30, uSwMax = 0.60
+     ke     ki |     ok   box3   max|x|  max|vx|    tMed
+    4.0  0.050 |   0.00   1.00      NaN      NaN     NaN
+    4.0  0.100 |   0.22   1.00    0.002    0.179    2.78
+    4.0  0.200 |   0.44   0.78    0.029    0.210   12.96
+    8.0  0.050 |   1.00   1.00    0.029    0.430    5.88
+    8.0  0.100 |   1.00   1.00    0.029    0.426    2.72
+    8.0  0.200 |   0.89   0.89    0.029    0.175    2.60
+   16.0  0.050 |   0.44   1.00    0.029    0.439    4.41
+   16.0  0.100 |   0.89   1.00    0.029    0.446    2.85
+   16.0  0.200 |   0.56   1.00    0.029    0.423    4.56
+   32.0  0.050 |   1.00   1.00    0.029    0.449    1.71
+   32.0  0.100 |   1.00   1.00    0.029    0.446    2.79
+   32.0  0.200 |   0.78   1.00    0.029    0.447    1.72
+  Terpilih: ke = 32.00, ki = 0.050 (ok = 1.00)
+
+[2] TAHAP 2: kc dan batas duty uSwMax
+     kc   uSw |     ok   box3   max|x|  max|vx|    tMed
+   0.15  0.35 |   0.00   1.00      NaN      NaN     NaN
+   0.15  0.45 |   0.00   1.00      NaN      NaN     NaN
+   0.15  0.60 |   1.00   1.00    0.029    0.447    2.83
+   0.30  0.35 |   0.00   1.00      NaN      NaN     NaN
+   0.30  0.45 |   0.00   1.00      NaN      NaN     NaN
+   0.30  0.60 |   1.00   1.00    0.029    0.449    1.71
+   0.60  0.35 |   0.00   1.00      NaN      NaN     NaN
+   0.60  0.45 |   0.00   1.00      NaN      NaN     NaN
+   0.60  0.60 |   0.44   1.00    0.029    0.442    1.57
+
+[3] GAIN TERPILIH (varian kecepatan)
+  ke = 32.000  ki = 0.0500  kc = 0.300  kv = 0.000  uSwMax = 0.600
+  Lolos kriteria tabel 2 : 100% (9/9)
+  Tiga syarat 6.1        : 100%
+  |x| maks / |xdot| maks : 0.029 m / 0.449 m/s
+  Waktu handover median  : 1.71 s
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil

@@ -1,0 +1,45 @@
+=================================================================
+ DESAIN OBSERVER ELO (EXTENDED LUENBERGER, GAIN TETAP)
+=================================================================
+ Parameter : parameter_plant.m (old-v1, sama dengan firmware)
+ Waktu     : 2026-12-08 10:10:31
+ Ts = 2.0 ms; R = diag(xpc^2/12, thpc^2/12) = diag(1.447e-10, 2.056e-07)
+ Struktur  : zhat(k+1) = f_d(zhat(k),u(k)) + L*(y(k) - C*zhat(k))
+=================================================================
+
+[1] VARIAN BAKU  (qscale = 10.00, qacc = [1.0 3.0], kgain = 1.00)
+  L (baris = [x; phi; xdot; phidot], kolom = [x_meas; phi_meas])
+     +0.776866   -0.000006
+     -0.008721   +0.337057
+    +246.288861   +0.001965
+     -9.341931  +34.161108
+  rho(Ad-L*C) di tegak = 0.8551; rentang 0..180 deg = 0.8428..0.8446
+  sigma desain Riccati  : x 10.6 um, phi 0.26 mrad, xdot 7.9 mm/s, phidot 42.2 mrad/s
+  lantai derau kuantisasi: xdot 4.6 mm/s, phidot 22.9 mrad/s
+
+[2] VARIAN CEPAT  (qscale = 5.00, qacc = [1.0 3.0], kgain = 1.70)
+  L (baris = [x; phi; xdot; phidot], kolom = [x_meas; phi_meas])
+     +1.212197   -0.000011
+     -0.015530   +0.496656
+    +335.320495   +0.003387
+    -14.632320  +42.483160
+  rho(Ad-L*C) di tegak = 0.7669; rentang 0..180 deg = 0.7562..0.7578
+  sigma desain Riccati  : x 10.2 um, phi 0.25 mrad, xdot 6.0 mm/s, phidot 32.5 mrad/s
+  lantai derau kuantisasi: xdot 5.2 mm/s, phidot 24.1 mrad/s
+
+[3] VARIAN HALUS  (qscale = 0.15, qacc = [1.0 3.0], kgain = 1.30)
+  L (baris = [x; phi; xdot; phidot], kolom = [x_meas; phi_meas])
+     +0.515343   -0.000005
+     -0.007439   +0.175423
+    +63.655842   +0.003153
+     -6.078049   +6.346657
+  rho(Ad-L*C) di tegak = 0.9150; rentang 0..180 deg = 0.9021..0.9033
+  sigma desain Riccati  : x 7.6 um, phi 0.17 mrad, xdot 1.5 mm/s, phidot 8.7 mrad/s
+  lantai derau kuantisasi: xdot 1.0 mm/s, phidot 5.3 mrad/s
+
+[4] RADIUS SPEKTRAL TERHADAP SUDUT
+  phi [deg]         0       30       60       90      120      150      180
+  baku          0.8428   0.8433   0.8442   0.8446   0.8442   0.8434   0.8429
+  cepat         0.7562   0.7567   0.7574   0.7578   0.7575   0.7568   0.7564
+  halus         0.9021   0.9024   0.9030   0.9033   0.9031   0.9025   0.9022
+  rho < 1 = dinamika galat lokal stabil pada sudut itu.

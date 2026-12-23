@@ -1,0 +1,15 @@
+run_id       : 20261205_150734_211_T5_n_u080_r3
+uji          : RUN
+perintah     : RUN -0.800 0.5
+waktu        : 2026-12-05 15:07:34
+fs_Hz        : 500.000
+n_sampel     : 250
+xpc_m_count  : 4.16666662e-05
+thpc_rad_cnt : 0.00157079636
+refx_count   : 900
+refth_count  : -208
+overruns     : 0
+aborted      : 0
+ncol         : 4
+ringkas      : #SUM RUN u=-0.800 a0=-1.311 v_end=-0.248 t_rec=0.50 aborted=0
+sha256_csv   : a252671e53783048745cc1a986cccc4457d216e88fd5bed5d586eee014d298c5

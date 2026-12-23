@@ -1,0 +1,52 @@
+=================================================================
+ UJI GESEK STATIK (STICTION) PADA PLANT
+=================================================================
+ Waktu : 2026-11-28 16:20:47
+ F_s = 3.967 N -> u0 = F_s/ku = 0.6993 duty
+ F_k = 2.235 N -> F_k/ku   = 0.3940 duty
+ Jadi cart hanya lepas bila |u_total| > 0.6993 duty
+ Ambang pada sinyal kendali (sesudah feedforward Coulomb):
+   |u_su| > u0 - Fk/ku = 0.3053 duty
+ Pulsa kick: u_su = 0.550 duty -> u_total = 0.944 duty -> F = 5.355 N
+
+[1] ANGKA PENDUKUNG DISKUSI
+  wn^2 = Mp*mgl/Delta = 64.4764 rad^2/s^2 (wn = 8.0297 rad/s)
+  A per duty = B(3)/wn^2 = 0.24381 m/duty
+    u_sw = 0.35 -> A = 0.0853 m ; u_sw + Fk/ku = 0.7440 duty
+    u_sw = 0.45 -> A = 0.1097 m ; u_sw + Fk/ku = 0.8440 duty
+    u_sw = 0.60 -> A = 0.1463 m ; u_sw + Fk/ku = 0.9940 duty
+    u_sw = 0.80 -> A = 0.1951 m ; u_sw + Fk/ku = 1.1940 duty
+    u_sw = 1.00 -> A = 0.2438 m ; u_sw + Fk/ku = 1.3940 duty
+  Catatan: laporan menulis A = 0,148 m pada u_sw = 0,60;
+  hitung ulang memberi 0.1463 m (selisih ~1%, pembulatan teks).
+
+[2] KASKADE DENGAN STICTION PADA PLANT
+  kasus                   kick   trig     ok   box3   stick%   max|x|   tTrig
+TRC 1 uf=0.550 u=0.94400 | z x=0.00002 phi=-3.3162 v=0.0220 w=-0.0868 | zh 0.00000 -3.3161 0.0000 0.0000 | kick=1 sw=0 bal=0
+TRC 2 uf=0.550 u=0.94987 | z x=0.00008 phi=-3.3165 v=0.0390 w=-0.1504 | zh -0.00001 -1.1984 0.0343 214.5599 | kick=1 sw=0 bal=0
+TRC 3 uf=0.550 u=1.00000 | z x=0.00018 phi=-3.3168 v=0.0566 w=-0.2163 | zh 0.00506 0.6464 4.9910 369.7805 | kick=1 sw=0 bal=0
+TRC 4 uf=0.550 u=-0.54305 | z x=0.00026 phi=-3.3171 v=0.0265 w=-0.0574 | zh -0.00110 2.1320 -8.6964 417.9974 | kick=1 sw=0 bal=0
+TRC 5 uf=0.550 u=-1.00000 | z x=0.00028 phi=-3.3170 v=-0.0093 w=0.1273 | zh -0.03348 -2.9795 -22.0757 497.3667 | kick=1 sw=0 bal=0
+TRC 6 uf=0.550 u=1.00000 | z x=0.00029 phi=-3.3169 v=0.0177 w=0.0160 | zh -0.03714 -0.0384 2.7892 641.5648 | kick=1 sw=0 bal=0
+  stiction, sign FF       0.55   0.00   0.00   0.00      0.0      NaN     NaN
+TRC 1 uf=0.800 u=1.00000 | z x=0.00003 phi=-3.3162 v=0.0234 w=-0.0938 | zh 0.00000 -3.3161 0.0000 0.0000 | kick=1 sw=0 bal=0
+TRC 2 uf=0.800 u=1.00000 | z x=0.00009 phi=-3.3165 v=0.0418 w=-0.1637 | zh -0.00001 -1.1984 0.0358 214.5530 | kick=1 sw=0 bal=0
+TRC 3 uf=0.800 u=1.00000 | z x=0.00019 phi=-3.3169 v=0.0593 w=-0.2292 | zh 0.00507 0.6464 4.9931 369.7763 | kick=1 sw=0 bal=0
+TRC 4 uf=0.800 u=-0.29281 | z x=0.00029 phi=-3.3172 v=0.0367 w=-0.1054 | zh -0.00109 2.1319 -8.6949 417.9938 | kick=1 sw=0 bal=0
+TRC 5 uf=0.800 u=-1.00000 | z x=0.00032 phi=-3.3172 v=-0.0026 w=0.0959 | zh -0.03343 -2.9795 -22.0581 497.3340 | kick=1 sw=0 bal=0
+TRC 6 uf=0.800 u=1.00000 | z x=0.00034 phi=-3.3171 v=0.0218 w=-0.0031 | zh -0.03707 -0.0385 2.8031 641.5418 | kick=1 sw=0 bal=0
+  stiction, sign FF       0.80   0.00   0.00   0.00      0.0      NaN     NaN
+  nominal (tanpa stiction)  0.55   1.00   1.00   1.00        -    0.028    3.45
+
+[3] SEBARAN PER KONDISI AWAL (kick 0.55 duty)
+TRC 1 uf=0.550 u=0.94400 | z x=0.00002 phi=-3.3162 v=0.0220 w=-0.0868 | zh 0.00000 -3.3161 0.0000 0.0000 | kick=1 sw=0 bal=0
+TRC 2 uf=0.550 u=0.94987 | z x=0.00008 phi=-3.3165 v=0.0390 w=-0.1504 | zh -0.00001 -1.1984 0.0343 214.5599 | kick=1 sw=0 bal=0
+TRC 3 uf=0.550 u=1.00000 | z x=0.00018 phi=-3.3168 v=0.0566 w=-0.2163 | zh 0.00506 0.6464 4.9910 369.7805 | kick=1 sw=0 bal=0
+TRC 4 uf=0.550 u=-0.54305 | z x=0.00026 phi=-3.3171 v=0.0265 w=-0.0574 | zh -0.00110 2.1320 -8.6964 417.9974 | kick=1 sw=0 bal=0
+TRC 5 uf=0.550 u=-1.00000 | z x=0.00028 phi=-3.3170 v=-0.0093 w=0.1273 | zh -0.03348 -2.9795 -22.0757 497.3667 | kick=1 sw=0 bal=0
+TRC 6 uf=0.550 u=1.00000 | z x=0.00029 phi=-3.3169 v=0.0177 w=0.0160 | zh -0.03714 -0.0384 2.7892 641.5648 | kick=1 sw=0 bal=0
+    #    tTrig    ok   box3 cart diam% rel tersentuh
+    1      NaN     0      0       0.0         1
+  Rata-rata |xdot| < 1 mm/s pada 0.0% sampel.
+
+Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v3\Matlab\swingup\hasil

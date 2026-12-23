@@ -1,0 +1,87 @@
+=================================================================
+ AREA CATCH KONTROLER BALANCE LQR
+=================================================================
+ Desain LQR : A21, K = [-8.333 +13.584 -5.236 +1.831]
+ Waktu      : 2026-12-01 07:07:01
+ Kriteria   : |x| <= 0.120 m, |phi| < 0.017 rad akhir, |phidot| < 0.10 rad/s,
+              |x| akhir <= 0.050 m, |xdot| <= 0.05 m/s, stabil 0.8 s terakhir
+ Satuan     : dE = E* - Ep [J], E* = 2*mgl = 0.54936 J
+=================================================================
+
+[1] SAPUAN HALUS: 19521 kondisi awal (|phi| 0.00..1.00 rad, phidot -6.0..6.0 rad/s)
+  selesai dalam 27.0 s; ok = 17.0%, pendulum saja = 17.0%
+  Luas daerah catch 2.069 rad.rad/s (pendulum saja 2.069)
+  Kasus pendulum tertangkap tetapi cart belum kembali: 0.0%
+
+[2] BATAS DAERAH CATCH PER SUDUT
+     phi   wd_min   wd_max  dE/E* hi  dE/E* lo        n
+   0.000    -1.30     1.30   -0.0090   -0.0090       53
+   0.062    -1.75     0.80   -0.0153   -0.0024       52
+   0.125    -2.20     0.35   -0.0219    0.0032       52
+   0.188    -2.60    -0.15   -0.0272    0.0086       50
+   0.250    -3.05    -0.60   -0.0340    0.0136       50
+   0.312    -3.50    -1.05   -0.0410    0.0183       50
+   0.375    -3.90    -1.50   -0.0463    0.0228       49
+   0.438    -4.30    -1.95   -0.0514    0.0268       48
+   0.500    -4.70    -2.40   -0.0565    0.0305       47
+   0.562    -5.05    -2.85   -0.0588    0.0338       45
+   0.625    -5.45    -3.30   -0.0637    0.0365       44
+   0.688    -5.80    -3.75   -0.0656    0.0387       42
+   0.750    -6.00    -4.15   -0.0576    0.0424       38
+   0.812    -6.00    -4.60   -0.0356    0.0434       29
+   0.875    -6.00    -5.00   -0.0123    0.0463       21
+   0.938    -6.00    -5.45    0.0123    0.0459       12
+   1.000    -6.00    -5.85    0.0381    0.0475        4
+  Sudut terjauh yang masih tertangkap: 1.000 rad (57.3 deg)
+
+[3] KOTAK HANDOVER (|phi| <= ph, |dE|/E* <= eps)
+  Tanpa syarat arah : |phi| <= 0.038 rad (2.1 deg), |dE|/E* <= 0.005 (skor 0.01)
+  Hanya saat naik   : |phi| <= 1.000 rad (57.3 deg), |dE|/E* <= 0.007 (skor 0.29)
+  (skor 1,00 = kotak kriteria paper: 30 deg dan 5% E*)
+  Diusulkan: |phi| <= 30.0 deg (kriteria paper, terbukti tidak mengikat)
+             |dE|/E* <= 0.005 (= 0,75 x kotak, dibulatkan ke 0,5%)
+  Kriteria paper (30 deg, 5%): 35.4% titik di dalamnya tertangkap
+  Kotak usulan (semua arah)   : 65.8% tertangkap
+  Kotak usulan (arah naik)    : 100.0% tertangkap
+  Titik handover pada batas kotak usulan: phi = 0.524 rad, dE/E* = 0.005
+
+[4] TOLERANSI STATE CART (x, xdot) DI TITIK HANDOVER
+  Grid: x0 25 titik, xdot0 21 titik, 4 keadaan pendulum wakil
+  Persentase titik cart yang lolos: 57.3%
+  Kotak cart simetris terbesar: |x| <= 0.060 m, |xdot| <= 0.10 m/s
+
+[5] SENSITIVITAS
+  kasus                        luas     box%
+  nominal                     2.100     66.1
+  tanpa feedforward           0.002      0.4
+  FF 0,9x                     2.102     66.1
+  FF 1,1x                     2.092     66.1
+  FF 0,7x                     0.002      0.4
+  FF 1,3x                     0.002      0.4
+  gesek statik Fs (sisa)      0.002      0.4
+  Ts 4 ms                     2.100     66.1
+  batas rel 0,10 m            1.890     64.6
+  batas rel 0,1375 m          2.242     67.5
+  gain aktuator 0,8x          2.080     66.1
+  gain aktuator 1,2x          2.102     66.1
+
+[6] CONTOH TRAYEKTORI DAN PEMERIKSAAN KASUS JAUH
+  phi=0.80 wd=-4.50 dE/E*=+0.044 -> ok=1, |x|maks=0.118, phiMaks=0.79, uMaks=1.00
+  phi=0.70 wd=-3.50 dE/E*=+0.052 -> ok=0, |x|maks=0.121, phiMaks=0.69, uMaks=1.00
+  phi=0.50 wd=-2.50 dE/E*=+0.028 -> ok=1, |x|maks=0.097, phiMaks=0.49, uMaks=1.00
+  phi=0.30 wd=+0.00 dE/E*=+0.022 -> ok=0, |x|maks=0.121, phiMaks=0.38, uMaks=1.00
+  dalam kotak    phi0=0.262 phidot0=-1.65 -> ok=1, |x|maks=0.010 m, |u|maks=0.97
+  di batas kotak phi0=0.524 phidot0=-3.48 -> ok=1, |x|maks=0.010 m, |u|maks=1.00
+  di luar kotak  phi0=0.624 phidot0=+0.00 -> ok=0, |x|maks=0.089 m, |u|maks=1.00
+
+=================================================================
+ RINGKASAN
+=================================================================
+ Luas daerah catch            : 2.069 rad.rad/s
+ Sudut terjauh tertangkap     : 1.000 rad (57.3 deg; batas sapuan)
+ Kotak handover (semua arah)  : |phi| <= 0.038 rad, |dE|/E* <= 0.005
+ Kotak handover (naik)        : |phi| <= 1.000 rad, |dE|/E* <= 0.007
+ Ambang usulan                : |phi| <= 30.0 deg, |dE|/E* <= 0.005, arah naik
+ Kriteria paper (30 deg, 5%) : hanya 35.4% titik yang tertangkap
+ Kotak cart terbesar          : |x| <= 0.060 m, |xdot| <= 0.10 m/s
+ Berkas: D:\ITB\Semester VII\Sistem Kendali Multivariabel\Tugas-Besar_Kit-2\Tugas-Besar_Downward-v4\Matlab\lqr_catch\hasil

@@ -1,0 +1,19 @@
+function T = rapikan_replay(rep, V)
+%RAPIKAN_REPLAY Ringkas metrik replay per (varian plant x kit).
+T = table();
+kit = unique({rep.kit}, 'stable');
+for vi = 1:numel(V)
+    for k = 1:numel(kit)
+        m = strcmp({rep.varian}, V(vi).nama) & strcmp({rep.kit}, kit{k});
+        if ~any(m), continue; end
+        baris = table(string(V(vi).nama), string(kit{k}), nnz(m), ...
+            median([rep(m).nrmseX1]), median([rep(m).nrmseX4]), ...
+            median([rep(m).nrmseX]), median([rep(m).nrmsePhi]), ...
+            median([rep(m).tDiv], 'omitnan'), median([rep(m).maxXm]), ...
+            median([rep(m).dxAkhir]), ...
+            'VariableNames', {'varian', 'kit', 'n', 'nrmseX1', 'nrmseX4', ...
+                              'nrmseX', 'nrmsePhi', 'tDiv', 'maxX', 'dxAkhir'});
+        T = [T; baris]; %#ok<AGROW>
+    end
+end
+end

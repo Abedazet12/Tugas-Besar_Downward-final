@@ -1,0 +1,148 @@
+=================================================================
+ DESAIN HUKUM SWING-UP SATU KONTROLER UNTUK KIT 2 DAN KIT 3
+=================================================================
+ Waktu      : 2026-12-11 12:08:49
+ Plant      : parameter_plant_2kit (M1 halus, stik mati); kontroler Pn
+ Kontroler  : kontroler_2kit (hukum sama dengan firmware), Ts 2 ms
+ Pengukuran : terkuantisasi (xpc 4.17e-05 m, thpc 0.0016 rad), EST 0
+ Kriteria   : handover |dE|/E* <= 1%, |phi| <= 30 deg, phi*phidot <= 0
+=================================================================
+
+[0] PANGKAL: GAIN LAMA vs BARU PADA PLANT HASIL FIT
+  kasus                  kit2 hand/ok  phiMin   | kit3 hand/ok  tMed
+  gain lama / Pnom lama  0/3   0/3    79.3   | 0/3   0/3    NaN
+  gain lama / Pnom baru  0/3   0/3    75.9   | 0/3   0/3    NaN
+  gain baru / Pnom baru  0/3   0/3    47.7   | 3/3   3/3   9.54
+
+  Catatan: kit2 TIDAK mencapai handover pada plant fit dengan gain lama
+  maupun sesudah sapuan; yang dapat diperbaiki adalah margin energinya
+  (phiMin turun dari 79 deg menjadi 48 deg = energi ambang naik dari
+  0.73 menjadi 0.94 E*). Sebabnya diurai di [4] dan di README.
+
+[1] SAPUAN KASAR (kit2, 3 kondisi awal, 24 kombinasi)
+  aPump  kp   ke  | hand  phiMin[deg]  Etrue  sat%
+    2.0   60    8 |    0      68.0      0.77    59
+    2.0   60   12 |    0      68.5      0.76    59
+    2.0   90    8 |    0      68.2      0.78    60
+    2.0   90   12 |    0      68.4      0.77    60
+    2.0  120    8 |    0      68.1      0.78    62
+    2.0  120   12 |    0      68.3      0.77    61
+    2.5   60    8 |    0      58.3      0.84    60
+    2.5   60   12 |    0      56.5      0.85    58
+    2.5   90    8 |    0      53.9      0.87    61
+    2.5   90   12 |    0      53.9      0.86    61
+    2.5  120    8 |    0      58.0      0.86    63
+    2.5  120   12 |    0      56.2      0.87    63
+    3.0   60    8 |    0      49.4      0.92    63
+    3.0   60   12 |    0      49.1      0.92    63
+    3.0   90    8 |    0      48.3      0.93    64
+    3.0   90   12 |    0      52.9      0.92    63
+    3.0  120    8 |    0      52.0      0.92    66
+    3.0  120   12 |    0      49.7      0.93    64
+    3.5   60    8 |    0      46.5      0.94    69
+    3.5   60   12 |    0      53.3      0.92    68
+    3.5   90    8 |    0      53.5      0.93    70
+    3.5   90   12 |    0      43.6      1.00    68
+    3.5  120    8 |    0      53.7      0.92    72
+    3.5  120   12 |    0      49.9      0.95    69
+
+[2] SAPUAN HALUS (kedua kit, 6 kondisi awal, 27 kandidat)
+  aPump  kp   ke  | kit2 hand phiMin | kit3 hand tMed  maxX
+   3.25   60   12 |    0        44.2 |    5     8.46    79
+   3.25   90   12 |    0        42.0 |    6     7.48    79
+   3.25  120   12 |    0        52.7 |    6     7.25    79
+   3.50   60   12 |    0        47.6 |    6     9.20    79
+   3.50   90   12 |    0        43.6 |    5     7.06    79
+   3.50  120   12 |    0        47.3 |    5     6.86    79
+   3.75   60   12 |    0        74.3 |    0      NaN    78
+   3.75   90   12 |    0        72.7 |    0      NaN    80
+   3.75  120   12 |    0        73.9 |    0      NaN    79
+   3.25   30    8 |    0        54.7 |    1    12.74    78
+   3.25   60    8 |    0        51.2 |    6    10.95    79
+   3.25   90    8 |    0        46.2 |    6     9.75    79
+   3.50   30    8 |    0        57.3 |    0      NaN    77
+   3.50   60    8 |    0        46.5 |    1    12.58    78
+   3.50   90    8 |    0        51.0 |    0      NaN    79
+   3.75   30    8 |    0        70.2 |    0      NaN    77
+   3.75   60    8 |    0        71.0 |    0      NaN    78
+   3.75   90    8 |    0        71.5 |    0      NaN    78
+   2.75   60    8 |    0        52.5 |    6     9.14    79
+   2.75   90    8 |    0        51.0 |    6     9.08    80
+   2.75  120    8 |    0        55.2 |    6     8.45    80
+   3.00   60    8 |    0        53.9 |    6    12.05    79
+   3.00   90    8 |    0        46.8 |    6    11.81    80
+   3.00  120    8 |    0        46.2 |    6    11.32    80
+   3.25   60    8 |    0        51.2 |    6    10.95    79
+   3.25   90    8 |    0        46.2 |    6     9.75    79
+   3.25  120    8 |    0        45.8 |    6    10.37    79
+
+  Gain terpilih: aPump 3.25, kp 90.0, kd 2.54, ke 12.0
+
+[3] SAPUAN SATU-PARAMETER DI SEKITAR GAIN TERPILIH
+  [ke]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+         8      0        46.2     78  |    3         79
+        12      0        42.0     80  |    3         79
+        16      0        43.4     80  |    3         79
+  [ki]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+         0      0        43.6     80  |    3         79
+      0.05      0        42.0     80  |    3         79
+      0.15      0        54.9     80  |    3         79
+  [aPump]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+      2.75      0        49.9     80  |    3         79
+         3      0        52.9     81  |    3         80
+      3.25      0        42.0     80  |    3         79
+  [wRef]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+         2      0        44.6     79  |    3         79
+       2.5      0        42.0     80  |    3         79
+         3      0        57.5     81  |    0         79
+  [xRefMax]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+      0.07      0        74.5     71  |    0         70
+      0.08      0        42.0     80  |    3         79
+      0.09      0        46.0     89  |    3         89
+  [kp]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+        90      0        42.0     80  |    3         79
+       120      0        46.5     80  |    3         79
+       150      0        54.8     80  |    3         80
+  [zRef]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+       0.5      0        68.2     78  |    0         78
+       0.7      0        42.0     80  |    3         79
+       0.9      0        59.8     81  |    3         79
+  [ffGain]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+       0.9      0        42.8     79  |    2         79
+         1      0        42.0     80  |    3         79
+  [uKick]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+      0.85      0        42.0     80  |    3         79
+         1      0        42.0     80  |    3         79
+  [Tramp]
+    nilai    kit2 hand  phiMin   maxX  | kit3 hand  maxX
+       0.2      0        50.3     79  |    3         79
+       0.4      0        42.0     80  |    3         79
+
+[4] AMBANG SKALA GESEK KIT2 (Fk, Fs, beq dikali skala)
+  skala  hand/3   phiMin[deg]  maxX[mm]
+   1.00   0/3         42.0        80
+   0.95   0/3         54.4        82
+   0.90   0/3         65.6        83
+   0.85   0/3         25.4        83
+   0.80   3/3          0.0        84
+   0.70   3/3          0.0        85
+
+  Handover kit2 tercapai pada skala gesek <= 0.80 dari hasil fit,
+  yaitu bila gesek efektif plant terkopel 25 % lebih rendah daripada
+  angka hasil uji cart tanpa pendulum (Fk 5.26 N, beq 2.90 N.s/m).
+
+=================================================================
+ RINGKASAN GAIN YANG DISERAHKAN (harus sama dengan gain_2kit.m)
+=================================================================
+  ke 12.00  ki 0.050  aPump 3.25  wRef 2.50  zRef 0.70
+  xRefMax 0.080  barRef 0.75  kp 90.0  kd 2.54  uSwMax 1.00
+  ffGain 1.00  ffSharp 20.0  Tramp 0.40  Tkick 0.030  uKick 1.00  IintMax 2.0
