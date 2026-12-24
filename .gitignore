@@ -4,6 +4,9 @@
 # MATLAB autosave files
 *.asv
 
+# Local backup files
+*.bkp
+
 # System and scratch files
 Thumbs.db
 .DS_Store

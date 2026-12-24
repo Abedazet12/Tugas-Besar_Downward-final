@@ -1,24 +1,16 @@
 # Pengukuran Kit Pendulum — ESP32 + MATLAB
 
-Program pengambilan data untuk uji **T0–T11** pada
-`Protokol_Pengukuran_dan_Percobaan_Parameter_Model_Pendulum_rev2.1.docx`
-(revisi 2.1: T11 menjadi uji lepas, T12 dicabut; dokumen ini menggantikan alur
-"Langkah B/C" pada README versi sebelumnya).
+Program pengambilan data untuk **Langkah B dan C** pada
+`Protokol_Pengukuran_Parameter_Pendulum_rev2.docx`.
 
 | File | Fungsi |
 |---|---|
-| `esp32_pengukuran_pendulum/esp32_pengukuran_pendulum.ino` | Firmware ESP32 v3.0: encoder x4, PWM motor, perintah terminal, perekaman ke RAM lalu kirim CSV, ringkasan per mode, Vsense runtime. |
-| `pend_log.m` | Skrip MATLAB: menu T0–T11, kirim perintah, terima data, simpan `.mat` + `.csv` + `meta/*.meta.txt`, plot. |
-| `README.md` | Protokol komunikasi dan petunjuk singkat (dokumen ini). |
+| `esp32_pengukuran_pendulum/esp32_pengukuran_pendulum.ino` | Firmware ESP32 (Arduino IDE): encoder x4, PWM motor, perintah terminal, perekaman ke RAM lalu kirim CSV. |
+| `pend_log.m` | Skrip MATLAB: menu terminal, kirim perintah, terima data, simpan `.mat` + `.csv`, plot. |
+| `README.md` | Dokumen ini. |
 
 Semua percobaan dijalankan **satu per satu** dari menu MATLAB. Firmware tidak
 menjalankan urutan otomatis; ia hanya mengeksekusi perintah yang dikirim.
-
-**Versi.** Firmware v3.0 dan `pend_log.m` rev2.1 harus dipakai bersama. Firmware
-tidak berubah dari rev2; host memeriksa `ver=` pada `#CFG`; firmware lama tidak
-mendukung `VS`, `VSRATIO`, argumen `win_ms` pada `VSWEEP`, dan ringkasan `#SUM`
-yang baru. Dukungan Vsense tetap ada di firmware tetapi **tidak dipakai**
-protokol rev2.1 (T12 dicabut karena pembagi tegangan ke GPIO 34 tidak terpasang).
 
 ---
 
@@ -44,7 +36,7 @@ Peringatan hardware:
 - L298N memakai logika 5 V. Sinyal 3,3 V dari ESP32 umumnya masih terbaca,
   tetapi bila ragu gunakan level shifter.
 - L298N memiliki drop tegangan sekitar 1,4–3 V. Ini masuk ke `ku` sebagai
-  offset/deadzone; ukur deadzone (menu 8 = T2) sebelum memilih amplitudo.
+  offset/deadzone; ukur deadzone (menu 10) sebelum memilih amplitudo.
 - Gunakan bumper di kedua ujung rel dan mulai setiap tes dari tengah rel.
 
 ---
@@ -74,107 +66,184 @@ mengembalikan nilai default kit di atas.
 
 ## 3. Perintah serial
 
-Semua perintah diakhiri Enter dan dijawab dengan penanda `#...` sehingga host
-dapat memeriksanya. Satuan: duty `u` bertanda `[-1, +1]` (bukan volt), sudut
-`θ` dalam rad dari vertikal bawah, posisi `x` dalam meter dari titik `ZERO`.
-
-| Perintah | Arti |
+| Perintah | Fungsi |
 |---|---|
-| `HELP`, `SHOW`, `POS` | bantuan, konfigurasi/referensi, posisi sekarang |
-| `ZERO`, `ZEROX`, `ZEROTH` | set referensi x dan/atau θ di posisi sekarang |
-| `MON` | monitor 10 Hz sampai ada karakter masuk |
-| `DEFAULTS` | kembalikan skala bawaan (menghapus kalibrasi) |
-| `SETX`, `SETTH`, `VSUP`, `UMAX`, `XLIM`, `FS` | set skala, tegangan, batas duty/posisi, laju sampling |
-| `VS <0\|1>`, `VSRATIO <r>` | aktifkan kolom ke-5 (tegangan suplai) dan set rasio pembagi; tidak dipakai protokol rev2.1 (T12 dicabut) |
-| `CALX1` / `CALX2 <m>` | kalibrasi posisi: titik A, geser `d` meter, kalibrasi |
-| `CALTH1` / `CALTH2 <deg>` | kalibrasi sudut: titik A, putar `d` derajat, kalibrasi |
-| `REC <detik> [countdown]` | motor mati, rekam x dan θ (T8, T10, T11) |
-| `SQ`, `PRBS`, `PULSE` | uji lama (gelombang persegi, PRBS, cek tanda) |
-| `DZ <±1> <duty_max> <duty/s>` | duty minimum saat cart mulai bergerak (offset b) |
-| `RUN <duty> <detik>` | duty konstan (T6) |
-| `RAMP <±1> <duty_max> <duty/s>` | duty naik perlahan (T2) |
-| `PULSES <duty> <ton_ms> <toff_ms> <detik>` | deret pulsa pendek (T7) |
-| `PDM <q> <f> <detik>` | pulsa amplitudo penuh dengan fraksi aktif \|q\| (T7) |
-| `COAST <duty> <ton_ms> <detik>` | satu pulsa lalu motor terbuka (T4) |
-| `BRAKE <duty> <ton_ms> <detik>` | satu pulsa lalu motor dihubung-singkat (T5) |
-| `HOLD <u_awal> <t1> <u_tahan> <detik>` | breakaway lalu duty tahan (T3) |
-| `VSWEEP <v> <detik> [bias] [kp] [ki] [win_ms]` | kecepatan tetap dengan PI (T1); `win_ms` default 20, pakai 40 untuk 0,02–0,03 m/s |
-| `X` / `STOP` | hentikan percobaan yang berjalan |
+| `HELP` | daftar perintah |
+| `SHOW` | konfigurasi + status referensi |
+| `POS` | posisi `x` dan `θ` |
+| `ZERO` | set referensi `x` dan `θ` sekarang (cart tengah, pendulum menggantung) |
+| `ZEROX` / `ZEROTH` | set referensi salah satu |
+| `MON` | monitor 10 Hz; kirim karakter apa pun untuk berhenti |
+| `DEFAULTS` | kembalikan skala encoder default kit |
+| `SETX <m/count>` / `SETTH <rad/count>` | set skala manual |
+| `VSUP <V>` / `UMAX <duty>` / `XLIM <m>` / `FS <Hz>` | parameter operasi |
+| `CALX1` lalu `CALX2 <m>` | kalibrasi posisi: titik A → geser sejauh `m` → CALX2 |
+| `CALTH1` lalu `CALTH2 <deg>` | kalibrasi sudut: titik A → putar `deg` → CALTH2 |
+| `REC <detik> [countdown]` | motor mati, rekam `x` dan `θ` (Langkah B) |
+| `SQ <duty> <periode_s> <siklus>` | gelombang persegi ±duty (C1/C2) |
+| `PRBS <duty> <bit_s> <detik>` | PRBS ±duty (C3) |
+| `PULSE <duty> <durasi_s> <rekam_s>` | pulsa lalu rekam (cek tanda) |
+| `DZ <+1\|-1> <duty_max> <duty/s>` | cari duty minimum cart bergerak |
+| `RUN <duty> <detik> [countdown]` | duty konstan, rekam (uji A) |
+| `RAMP <+1\|-1> <duty_max> <duty/s>` | ramp duty terekam (uji B) |
+| `PULSES <duty> <ton_ms> <toff_ms> <detik>` | deret pulsa pendek (uji C) |
+| `PDM <q> <freq_Hz> <detik>` | pulsa penuh dengan fraksi \|q\| (uji D) |
+| `COAST <duty> <ton_ms> <detik>` | satu pulsa lalu bebas, rekam (uji E) |
+| `BRAKE <duty> <ton_ms> <detik>` | satu pulsa lalu motor **dihubung-singkat** (pengereman dinamik), rekam (uji E2) |
+| `X` / `STOP` | hentikan tes yang berjalan |
 
-Penanda keluaran: `#VER` (versi saat boot), `#CFG`, `#REF`, `#POS`, `#SUM`
-(ringkasan per mode), `#DZ`, `#VSUP`, `#BEGIN ... #END` (blok data CSV), `#ERR`.
+Format balasan data:
 
-Kolom data: `i, u*1000, count_x, count_theta[, mV_suplai]`. Tidak ada kolom
-waktu; waktu = `i/fs`. Batas memori 18 000 sampel (36 s @500 Hz, 18 s @1000 Hz).
+```
+#BEGIN REC fs=500.000 n=12500 xpc=4.16666667e-05 thpc=0.00157079633 ...
+overruns=0 aborted=0 refx=12345 refth=6789 xok=1 thok=1
+0,0,12345,6789
+1,0,12346,6789
+...
+#END
+```
+
+Kolom: `i, u_milli, x_count, θ_count`. `u` dibagi 1000 di MATLAB.
 
 ---
 
-## 4. MATLAB — peta menu ke uji protokol
+## 4. MATLAB
 
-Buka `pend_log.m`, tekan **Run**, hubungkan serial (menu 1). Parameter sesi
-(massa, geometri, `S`, `ku`, `b`) disimpan di `data/sesi.mat` dan dipakai
-sebagai nilai awal pada menu berikutnya.
+Buka `pend_log.m`, tekan **Run**. Menu:
 
-| Menu | Uji | Perintah yang dikirim | Catatan |
+1. Hubungkan serial (default `COM5`, baud 230400).
+2. Status.
+3. ZERO.
+4. Kalibrasi `x`.
+5. Kalibrasi `θ`.
+6. Langkah B (REC).
+7. Langkah C1/C2 (SQ).
+8. Langkah C3 (PRBS).
+9. Cek tanda (PULSE).
+10. Deadzone.
+11. Monitor.
+12. Stop.
+13. Putuskan serial.
+14–19. Uji model plant (lihat §5).
+20. Sapuan COAST multi-kecepatan (F5 diulang).
+21. Sapuan BRAKE (motor dihubung-singkat).
+
+Setiap percobaan disimpan otomatis ke `data/`:
+
+- `YYYYmmdd_HHMMSS_<tag>.mat` — struct `d`
+- `YYYYmmdd_HHMMSS_<tag>.csv` — `t_s, u_duty, x_m, theta_rad, x_count, theta_count`
+
+Isi `d`: `t, u, x, th, xc, thc, fs, xpc, thpc, refx, refth, xok, thok,
+name, cmd, tag, waktu, overruns, aborted`.
+
+`x` dan `th` sudah dikonversi ke SI memakai `xpc`/`thpc` dan referensi saat
+rekaman. Bila `xok`/`thok` = 0, lakukan ZERO lalu ulangi.
+
+---
+
+## 5. Urutan percobaan yang disarankan
+
+### Persiapan
+
+1. Waterpass rel. Dengan `u = 0` dan pendulum dilepas, cart tidak boleh drift.
+2. `SHOW`, lalu `ZERO` (cart tengah, pendulum menggantung).
+3. `CALX1` → geser cart 0,30 m → `CALX2 0.30`.
+4. `CALTH1` → putar pendulum 70° → `CALTH2 70`.
+5. `ZERO` ulang.
+6. `DZ +1 0.4 0.1` dan `DZ -1 0.4 0.1`; catat deadzone.
+
+### Langkah B — osilasi bebas
+
+1. Kunci cart di tengah rel.
+2. Gantung pendulum, `ZERO`, simpangkan 10–15°, tahan.
+3. Menu 6: durasi 25 s. Rekaman mulai setelah hitung mundur 3 s;
+   lepaskan pendulum tanpa dorongan saat hitung mundur.
+4. Data tersimpan sebagai `B_osilasi`.
+
+### Langkah C1 — satu massa (pendulum terikat)
+
+1. Kunci pendulum di `θ = 0` ke badan cart (klem/zip tie kaku).
+2. Menu 7: duty 0,15; periode 1,5 s; 6 siklus.
+3. Tag `C1_terikat`.
+4. `beq = (M+m)/τ1`, `ku = Kv·beq`, `Mp = M+m` (J/r² diabaikan).
+
+### Langkah C2 — dua massa
+
+1. Lepas pendulum; menu 7 → tag `C2_tanpa` → `τ0`.
+2. Pasang dan kunci pendulum; menu 7 → tag `C2_terikat` → `τ1`.
+3. Timbang cart + pendulum terkunci, kurangi `M` → `dm`.
+4. `beq = dm/(τ1−τ0)`, `Mc = beq·τ0`, `Mp = Mc+m`, `ku = Kv0·beq`.
+
+### Langkah C3 — grey-box
+
+1. Pendulum bebas di posisi downward, cart di tengah.
+2. Menu 8: duty 0,12; bit 0,2 s; durasi 15 s.
+3. Tag `C_PRBS`.
+4. Fit `[Mp, beq, ku]` pada model orde 4 (lihat protokol §C3).
+
+### Uji model plant (menu 14–19)
+
+Data C2 berhenti di \|u\| = 0,9 dan kecepatan 0,29 m/s, sedangkan swing-up
+memakai duty sampai 1,0 dan kecepatan lebih tinggi. Enam uji berikut menutup
+celah itu. Semua memakai bandul **dilepas atau diklem** (bukan bebas) supaya
+plant yang diukur adalah cart saja.
+
+| Menu | Perintah | Yang diukur | Tafsir |
 |---|---|---|---|
-| 3 | ZERO | `ZERO` | setiap kali posisi awal berubah |
-| 4, 5 | C1, C2 | `CALX*`, `CALTH*` | skala 0,200 m dan 90° |
-| 6 | T0 | — (POS/ZERO) | M, m, L, l, r, S; menghitung XLIM |
-| 7 | T1 | `VSWEEP ...` | v = 0,02–0,08 m/s, dua arah |
-| 8 | T2 | `DZ`, `RAMP ... 0.05` | b dari DZ, Fs = ku(u_b − b) |
-| 9 | T3 | `HOLD 0.80 0.15 ...` | u_sustain, Fk |
-| 10, 11 | T4, T5 | `COAST`, `BRAKE` | ton 120–500 ms, fit x(t) tertutup |
-| 12 | T6 | `RUN <duty> 0.5` | regresi a(0) vs duty → ku |
-| 13 | T7 | `PULSES`, `PDM`, `RUN` | q ≥ 0,75 agar rasio terdefinisi |
-| 14 | T8 | `REC 30 3` | 10/25/40/60°, tiga tahap fit |
-| 15 | T9 | POS | bisection sudut macet statik |
-| 16 | T10 | `REC 0.6 3` | λ → Δ, Mp (batas atas) |
-| 17 | T11 | `REC 5 3` | uji lepas dari θ₀ = 0,20 rad, motor mati |
-| 18 | T11v | `REC 5 3` | uji lepas sesi validasi (data disisihkan) |
-| 19 | — | — | lihat/ubah parameter sesi |
-| 22 | uji lama | `SQ`, `PRBS`, `PULSE`, `DZ`, dll. | sudah digantikan menu 6–18 |
+| 14 | `RUN` duty 0,70–1,00 | `v_ss`, `a(0)` di duty tinggi | bila `v_ss(1,0)` ≫ 0,30 m/s atau `a(0)` ≫ 3,2 m/s², `Fk`/`ku` model terlalu pesimistis |
+| 15 | `RAMP` ±1 | breakaway terekam per arah | `Fs`, asimetri, lompatan awal (stiction) |
+| 16 | `PULSES` 20 ms | gerak di bawah gaya rata-rata `Fs` | apakah impuls memecah stiction (rezim PDM) |
+| 17 | `PDM` q vs `RUN` q | `v` PDM / `v` kontinu | validitas peta fraksi pulsa → gaya rata-rata |
+| 18 | `COAST` | perlambatan `a(v)` | `Fk(v)`: Coulomb datar vs Stribeck |
+| 19 | `REC` + dorong tangan | gesekan tanpa motor | apakah ada yang mengikat (μ = 0,81 tidak wajar) |
+| 20 | `COAST` sapuan (menu 20) | perlambatan pada beberapa `v0`, 3 ulangan | `Fk` dan `beq` terpisah (F5 diulang) |
+| 21 | `BRAKE` sapuan (menu 21) | perlambatan dengan redaman `b_x + b_em` | pemisahan `b_em` dari selisih dengan uji 20 |
 
-Setiap run disimpan sebagai `data/YYYYMMDD_HHMMSS_FFF_<tag>.mat` dan `.csv`,
-plus `data/meta/<base>.meta.txt` berisi perintah, konfigurasi, `overruns`,
-`aborted`, ringkasan `#SUM`, dan SHA-256 berkas CSV.
+Peringatan:
 
-Aturan XLIM dihitung dari langkah bersih `S` (T0): satu arah dari ujung rel
-`S − 0,02`, dua arah dari tengah `S/2 − 0,02`. Rel kit 0,275 m ujung-ke-ujung,
-jadi `S` biasanya 0,22–0,25 m; nilai 0,25 m hanya sah bila `S ≥ 0,27 m`.
+- Uji 14–18 memakai `UMAX 1.0` dan `XLIM 0,12 m`. Nilai itu **disimpan di
+  Preferences**; kirim `DEFAULTS` (atau `UMAX 0.6`, `XLIM 0.20`) setelah selesai.
+- Uji 14: duty positif menggerakkan cart ke −x, jadi mulai dari ujung **+x**.
+  Uji 15–18 mulai dari tengah rel.
+- Mulai dari kecepatan nol, tangan jauh dari rel, dan siap memutus daya.
+- Uji 19 butuh dorongan tangan pelan (bukan dilempar) agar tetap di dalam rel.
 
 ---
 
-## 5. Urutan yang disarankan
+### Uji E1/E2 — sapuan COAST dan BRAKE (menu 20–21)
 
-Mengikuti protokol Bagian 12:
+Uji F5 lama hanya memberi 32–35 sampel coasting sehingga `Fk` dan `beq` tidak
+terpisah. Dua menu baru menjalankan sapuan panjang pulsa pada beberapa
+kecepatan awal:
 
-1. **Sesi A — pendulum dilepas/diklem.** C1–C7, T0 (menu 6), T2 (8), T3 (9),
-   T4 (10), T5 (11), T6 (12), T1 (7), T7 (13).
-2. **Sesi B — pendulum terpasang.** T8 (14), T9 (15), T10 (16), T11 (17), lalu
-   ulangi T4 dan T11 (18) pada hari berbeda sebagai data validasi.
-3. **Analisis.** Fit *grey-box*, validasi FIT, dan tanda tangan fisis dilakukan
-   di skrip analisis terpisah; `pend_log.m` hanya mencetak metrik ringkas.
+- **Menu 20 (`COAST`)**: setelah pulsa, EN = 0 sehingga keluaran L298N high-Z
+  dan motor terbuka. Perlambatan hanya mencerminkan redaman mekanis `b_x`.
+- **Menu 21 (`BRAKE`)**: setelah pulsa, perintah `BRAKE` menutup kedua keluaran
+  H-bridge (EN = 1, IN1 = IN2 = 1) sehingga motor terhubung-singkat dan terjadi
+  pengereman dinamik. Perlambatan mencerminkan `b_x + b_em`.
 
-Antara run pada duty 1,0 beri jeda 30 s (T5: rekaman 2,0 s). Setelah selesai,
-kirim `X`, matikan suplai, dan kembalikan `UMAX` serta `XLIM` ke nilai aman.
+Selisih keduanya memberi redaman elektromagnetik `b_em`, sehingga
+`beq = b_x + b_em` dapat dipisahkan. Prosedur:
 
----
+1. Waterpass rel, lepas atau klem pendulum, `UMAX 1.0`, `XLIM 0.12`.
+2. Menu 20: duty 1,0; panjang pulsa `[120 160 200 250 300]` ms; 3 ulangan;
+   rekam 5 s; satu arah.
+3. Ulangi untuk arah berlawanan (input arah `-1`).
+4. Menu 21 dengan konfigurasi yang sama.
+5. Setelah selesai kirim `DEFAULTS` (atau `UMAX 0.6`, `XLIM 0.20`).
+
+Tiap run disimpan sebagai `UJI_coast_<ton>ms_<n>` atau `UJI_brake_<ton>ms_<n>`.
+Ringkasan `v0`, jarak berhenti, dan waktu berhenti ditulis ke
+`data/<tag>_sweep_<waktu>.csv`. Fitting parameter **belum** dilakukan di
+`pend_log.m`; data diolah terpisah setelah terkumpul.
 
 ## 6. Batasan dan status pengujian
 
-- Firmware v3.0 **sudah dikompilasi** untuk `esp32:esp32:esp32` (core 2.0.15)
-  dengan arduino-cli: flash 336 505 byte (25%), global variable 22 696 byte
-  (6%), sisa 304 984 byte untuk heap. Belum diunggah/diuji di hardware.
+- Firmware **sudah dikompilasi** untuk `esp32:esp32:esp32` (core 2.0.15) dengan
+  arduino-cli 1.2.0: flash 319 985 byte (24%), global variable 22 192 byte (6%).
+  Belum diunggah/diuji di hardware.
 - `pend_log.m` **lolos `checkcode` MATLAB R2024b** tanpa error sintaks (hanya
-  saran gaya `datestr`/`now`) dan inisialisasinya sudah dijalankan tanpa
-  perangkat (menu tampil benar; `input` memerlukan jendela MATLAB interaktif).
-  Belum dijalankan dengan perangkat serial: T11 (uji lepas) belum pernah
-  dijalankan pada kit, sehingga ambang 0,15–0,25 rad dan pergeseran cart
-  0,05 m adalah perkiraan dari geometri, bukan hasil ukur.
-- Buffer rekaman: 4 kolom = 180 000 byte (18 000 sampel); dengan `VS 1`
-  bertambah 36 000 byte (kolom tegangan `int16`). Bila alokasi gagal, firmware
-  menurunkan `nmax` per 1000 sampel dan melaporkannya di `#CFG`. `VS 1` tidak
-  dipakai protokol rev2.1.
+  saran gaya `datestr`/`now`). Belum dijalankan dengan perangkat serial.
 - `attachInterruptArg` memerlukan ESP32 core 2.x/3.x. Untuk core 1.x, ganti
   dengan `attachInterrupt`.
 - Pada 500 Hz, buffer 18 000 sampel cukup untuk 36 s. Bila `FS 1000`, durasi

@@ -1,0 +1,28 @@
+RINGKASAN HASIL ANALISIS PARAMETER
+================================
+
+Langkah A (terukur): m=0.175 kg, M=0.320 kg, l=0.160 m, L=0.320 m, g=9.81
+Langkah B: Jp=0.005844 kg.m^2 (sd 0.000003), Bth=0.000194 N.m.s/rad, T=0.9347 s
+  linear: Jp=0.006077, Bth=0.001071; Tk=0.00152 N.m
+C2: tau0=0.0296 s, tau1=0.0260 s, Kv0=0.196, beq=-47.88, Mc=-1.418, Mp=-1.243, ku=-9.37 (R2 0.705)
+C3: Mp=0.4950 (tetap) beq=1.00+-0.00 ku=5.50+-0.00 Fk=2.20+-0.00
+  R2 per run: -5074.511 -159375.960 -99329.728 -57401.005 
+F1: slope=11.460 1/(duty.s), u0=0.699, R2=0.999, ku_est=5.67, Fs=3.97
+F2: u_break +x=0.693, -x=0.665, asim=4.1%, Fs=3.85 N
+F3:
+  duty 1.00 q=0.20 v=0.0183 dx=64.4 mm 2.221 mm/pulsa
+  duty 1.00 q=0.40 v=0.0490 dx=119.9 mm 2.397 mm/pulsa
+  duty 0.80 q=0.20 v=0.0062 dx=27.0 mm 0.931 mm/pulsa
+F4: q=0.30 v_PDM=0.0089 v_RUN=0.0000 | q=0.50 v_PDM=0.0923 v_RUN=0.0000
+F5: beq=0.97, Fk=2.24, R2=0.040 (beq rentang 0.42..1.46)
+
+PARAMETER FINAL
+  Mp   = 0.4950 kg   (timbangan M+m)
+  Jp   = 0.005844 kg.m^2
+  Bth  = 0.000194 N.m.s/rad
+  ku   = 5.673 N/duty
+  Fs   = 3.967 N (u0 = 0.699 duty)
+  Fk   = 2.235 N
+  beq  = 0.97 N.s/m (lemah)
+Validasi C3 (final): -6985.1% -41610.6% -33719.8% -25257.7% 
+Validasi theta (final): -2722.5% -7767.8% -337.1% -8941.7% 
