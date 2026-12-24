@@ -10,10 +10,7 @@ The checkout holds the parts retained for the final simulation and hardware docu
 |---|---|
 | [Matlab/](Matlab/) | Plant parameters, LQR and observer design, swing-up and cascade simulations, final-report simulations, model verification, and saved numeric results. See [Matlab/README.md](Matlab/README.md) for the script inventory. |
 | [Program-(Code)/Pengukuran-Kit-Pendulum/](Program-%28Code%29/Pengukuran-Kit-Pendulum/) | ESP32 firmware and MATLAB host for plant measurement, together with recorded measurements, `analisis_parameter.m`, `sensitivitas_vs.m`, and analysis results. |
-| [Program-(Code)/Swing-Up-Kit-Pendulum/](Program-%28Code%29/Swing-Up-Kit-Pendulum/) | Baseline PWM swing-up and balance firmware, MATLAB host, and recorded runs. |
-| [Program-(Code)/Swing-Up-Kit-Pendulum_PDM/](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/) | PDM variant of the swing-up firmware, its host, and test recordings. |
-| [Program-(Code)/OL-CL_Record-rev/](Program-%28Code%29/OL-CL_Record-rev/) | Earlier combined open-loop and closed-loop firmware built on the PDM controller, with its host and data. |
-| [Program-(Code)/OL-CL_Record-rev-timer/](Program-%28Code%29/OL-CL_Record-rev-timer/) | The report's primary open-loop and closed-loop firmware, with timer-driven PDM, the `olcl_host.m` host, and hardware logs from several iterations. |
+| [Program-(Code)/OL-CL_Record-rev-timer/](Program-%28Code%29/OL-CL_Record-rev-timer/) | Closed-loop ESP32 firmware with timer-driven PDM, the `olcl_host.m` MATLAB host, and hardware logs from several iterations. |
 | [figures/](figures/) | Exported simulation and hardware figures, including the balance response and hardware residual plots. |
 | [blok-diagram.drawio](blok-diagram.drawio) | Editable block diagram of the controller: state estimator, swing-up and LQR controllers, handover logic, friction feedforward, saturation, plant, and PDM. |
 | [Rules-Tugas-Besar.pdf](Rules-Tugas-Besar.pdf) | Original project brief and assessment rules in Indonesian. |
@@ -58,9 +55,7 @@ The `figures/` folder also contains [fig_lengkap.png](figures/fig_lengkap.png) a
 
 **Plant measurement.** The [measurement kit README](Program-%28Code%29/Pengukuran-Kit-Pendulum/README.md) describes the ESP32 wiring, the [firmware](Program-%28Code%29/Pengukuran-Kit-Pendulum/esp32_pengukuran_pendulum/esp32_pengukuran_pendulum.ino), and the serial menu in [pend_log.m](Program-%28Code%29/Pengukuran-Kit-Pendulum/pend_log.m). The menu covers encoder calibration, motor dead zone, free oscillation, PRBS, pulses, and coast/brake tests. Recorded `.mat` and `.csv` files are in `data/`. The analysis scripts and their outputs are in `analisis/`.
 
-**Baseline and PDM controllers.** [Swing-Up-Kit-Pendulum](Program-%28Code%29/Swing-Up-Kit-Pendulum/README.md) contains the earlier PWM firmware, its MATLAB host, and `data/` recordings for two kits and several trigger and feedforward settings. [Swing-Up-Kit-Pendulum_PDM](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/README.md) replaces continuous PWM with a first-order sigma-delta PDM. Its folder contains a separate firmware, host, and five test recordings. Consult each README for its build and bench status.
-
-**Combined open-loop and closed-loop studies.** [OL-CL_Record-rev](Program-%28Code%29/OL-CL_Record-rev/README.md) combines the PDM controller with open-loop and closed-loop recording in one firmware and host. The later [timer-PDM firmware](Program-%28Code%29/OL-CL_Record-rev-timer/README.md) moves the modulator into a timer ISR. It is the main firmware for the report; its README documents the commands, estimator variants, recovery logic, logs in `data/` and `data_v1/` through `data_v5/`, and bench results. Hardware balance after handover has not yet passed, and some newer modes have only been compiled or simulated. Treat the firmware as experimental and follow its wiring and safety instructions before powering the motor.
+**Closed-loop firmware.** The [timer-PDM firmware README](Program-%28Code%29/OL-CL_Record-rev-timer/README.md) covers the open-loop and closed-loop ESP32 implementation: the firmware, `olcl_host.m`, serial commands, estimator variants, recovery logic, and bench results. Its logs are organized as `data/` and `data_v1/` through `data_v5/`. Hardware balance after handover has not yet passed, and some newer modes have only been compiled or simulated. Treat the firmware as experimental and follow its wiring and safety instructions before powering the motor.
 
 ## Status and limitations
 
