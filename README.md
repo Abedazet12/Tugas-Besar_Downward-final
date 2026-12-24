@@ -13,7 +13,7 @@ The repository documents the work that has been completed, including simulations
 | Location | Contents |
 |---|---|
 | [Matlab/](Matlab/) | Plant parameters, nonlinear model, linearization, LQR design, swing-up, estimators, verification, and uncertainty analysis. |
-| [Program-(Code)/](Program-%28Code%29/) | ESP32 firmware, the MATLAB host, measurement tools, and several firmware versions and experiment logs. The main controller implementation is in `Swing-Up-Kit-Pendulum`. |
+| [Program-(Code)/](Program-%28Code%29/) | ESP32 firmware, the MATLAB host, measurement tools, and several firmware versions and experiment logs. The main report firmware is in `OL-CL_Record-rev-timer`. |
 | [Paper-&-References/](Paper-%26-References/) | Reference PDFs on modeling, LQR, and swing-up control of pendulums. |
 | [Daftar_Pekerjaan_Tersisa.md](Daftar_Pekerjaan_Tersisa.md) | A working note on project status and remaining tasks, written in Indonesian. |
 | `*.docx` and `Rules-Tugas-Besar.pdf` | Working documents covering model derivation, identification, control design, measurement protocols, and assignment requirements. Most are in Indonesian. |
@@ -44,20 +44,24 @@ simulasi_swingup
 
 `desain_lqr` generates `lqr/hasil/desain_lqr.mat`, which several subsequent scripts use. [Matlab/README.md](Matlab/README.md) gives the full run order, approximate run times, and a description of each folder. Simulation outputs and figures are already stored in the relevant `hasil/` subfolders, so the existing results can be inspected before rerunning the scripts.
 
+The earlier PWM and PDM implementations and their recordings are in `Program-(Code)/Swing-Up-Kit-Pendulum` and `Program-(Code)/Swing-Up-Kit-Pendulum_PDM`. The MATLAB firmware consistency check reads the earlier PWM sketch, not the timer firmware.
+
 ## Running the firmware
 
 **Before running the hardware:** read [Safety and setup](#safety-and-setup).
 
 ### Build and upload
 
-The main controller firmware is in `Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup`. It was built with Arduino-ESP32 core 2.0.15. The following commands show how to compile and upload it with `arduino-cli`:
+The report's main ESP32 firmware is [OL-CL_Record-rev-timer](Program-%28Code%29/OL-CL_Record-rev-timer/README.md), with its sketch in `Program-(Code)/OL-CL_Record-rev-timer/esp32_olcl_timer` and MATLAB host `olcl_host.m`. The sketch folder includes `swingup_core.cpp`, `swingup_core.h`, and the three `elo_*.h` variants. Arduino-ESP32 supplies the platform headers; the firmware comments target an ESP32 Dev Module with core 2.0.x or 3.x, and the timer README refers to core 2.0.15. See that README and host for the timer-specific protocol and setup.
+
+The earlier baseline controller firmware is in `Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup`. It was built with Arduino-ESP32 core 2.0.15. The following commands show how to compile and upload it with `arduino-cli`:
 
 ```powershell
 arduino-cli compile --fqbn esp32:esp32:esp32 "Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup"
 arduino-cli upload --fqbn esp32:esp32:esp32 -p COM5 "Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup"
 ```
 
-### MATLAB host
+### Baseline MATLAB host
 
 This example shows how to use the MATLAB host, with the serial port set for your device:
 
