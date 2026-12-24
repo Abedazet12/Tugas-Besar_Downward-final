@@ -1,95 +1,69 @@
 # Inverted Pendulum on a Cart — EL4031 Final Project
 
-This repository brings together the models, control designs, implementation, and test data for an inverted pendulum on a cart (Kit 2). The controller swings the pendulum up from its hanging position, takes over as it approaches the upright position, and keeps it balanced with LQR. The hardware implementation uses an ESP32, quadrature encoders, a DC motor, and an L298N driver.
+This repository contains the control design, simulations, ESP32 firmware, measurement tools, and recorded data for an inverted pendulum on a cart (Kit 2). The controller combines an energy-based swing-up, handover logic, and an LQR balance controller. State estimation can use finite differences or an extended Luenberger observer (ELO), while pulse-density modulation (PDM) converts the requested duty into motor pulses.
 
-The repository documents the work that has been completed, including simulations, telemetry logs, plant identification data, and working notes. It is not the final report.
-
-## Contents
-
-[Repository layout](#repository-layout) · [Working documents](#working-documents) · [Simulations and control design](#running-the-simulations-and-control-design) · [Firmware](#running-the-firmware) · [Results and limitations](#results-and-limitations) · [License](#license)
+The checkout holds the parts retained for the final simulation and hardware documentation. All simulation results are model-based unless a file is identified as hardware data.
 
 ## Repository layout
 
-| Location | Contents |
+| Path | Contents |
 |---|---|
-| [Matlab/](Matlab/) | Plant parameters, nonlinear model, linearization, LQR design, swing-up, estimators, verification, and uncertainty analysis. |
-| [Program-(Code)/](Program-%28Code%29/) | ESP32 firmware, the MATLAB host, measurement tools, and several firmware versions and experiment logs. The main report firmware is in `OL-CL_Record-rev-timer`. |
-| [Paper-&-References/](Paper-%26-References/) | Reference PDFs on modeling, LQR, and swing-up control of pendulums. |
-| [Daftar_Pekerjaan_Tersisa.md](Daftar_Pekerjaan_Tersisa.md) | A working note on project status and remaining tasks, written in Indonesian. |
-| `*.docx` and `Rules-Tugas-Besar.pdf` | Working documents covering model derivation, identification, control design, measurement protocols, and assignment requirements. Most are in Indonesian. |
-| [Session Summary/](Session%20Summary/) | A short handoff note from an earlier analysis. |
-| `workspace-old-implementation/`, `workspace-old-v3/` | Copies of older implementations and results. They are kept as archives rather than as the main reference. |
+| [Matlab/](Matlab/) | Plant parameters, LQR and observer design, swing-up and cascade simulations, final-report simulations, model verification, and saved numeric results. See [Matlab/README.md](Matlab/README.md) for the script inventory. |
+| [Program-(Code)/Pengukuran-Kit-Pendulum/](Program-%28Code%29/Pengukuran-Kit-Pendulum/) | ESP32 firmware and MATLAB host for plant measurement, together with recorded measurements, `analisis_parameter.m`, `sensitivitas_vs.m`, and analysis results. |
+| [Program-(Code)/Swing-Up-Kit-Pendulum/](Program-%28Code%29/Swing-Up-Kit-Pendulum/) | Baseline PWM swing-up and balance firmware, MATLAB host, and recorded runs. |
+| [Program-(Code)/Swing-Up-Kit-Pendulum_PDM/](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/) | PDM variant of the swing-up firmware, its host, and test recordings. |
+| [Program-(Code)/OL-CL_Record-rev/](Program-%28Code%29/OL-CL_Record-rev/) | Earlier combined open-loop and closed-loop firmware built on the PDM controller, with its host and data. |
+| [Program-(Code)/OL-CL_Record-rev-timer/](Program-%28Code%29/OL-CL_Record-rev-timer/) | The report's primary open-loop and closed-loop firmware, with timer-driven PDM, the `olcl_host.m` host, and hardware logs from several iterations. |
+| [figures/](figures/) | Exported simulation and hardware figures, including the balance response and hardware residual plots. |
+| [blok-diagram.drawio](blok-diagram.drawio) | Editable block diagram of the controller: state estimator, swing-up and LQR controllers, handover logic, friction feedforward, saturation, plant, and PDM. |
+| [Rules-Tugas-Besar.pdf](Rules-Tugas-Besar.pdf) | Original project brief and assessment rules in Indonesian. |
 
-## Working documents
+## Simulation and control design
 
-These working documents are a useful starting point for understanding the design:
-
-- [Model derivation](Penurunan_Model_Inverted_Pendulum_Cart_rev.docx)
-- [LQR controller and handover criteria](Desain_Kontroler_LQR_dan_Syarat_Handover.docx)
-- [Swing-up and estimator design](Desain_Swing-Up_dan_Estimator.docx)
-- [Swing-up control method and strategy](Metode_dan_Strategi_Kontrol_Swing-Up_Inverted_Pendulum.docx)
-- [Pendulum model parameter analysis (old-v1)](Analisis_Parameter_Model_Pendulum_old-v1.docx)
-- [Parameter measurement and experiment protocol (rev 3.0, amended)](Protokol_Pengukuran_dan_Percobaan_Parameter_Model_Pendulum_rev3.0_amandemen.docx)
-
-## Running the simulations and control design
-
-The MATLAB scripts were developed and run with MATLAB R2024b. Each design folder adds the dependencies it needs to the search path. For example, from the repository root:
+The MATLAB scripts were developed with MATLAB R2024b. Existing outputs are stored in each folder's `hasil/` directory, so they can be inspected without rerunning the code. From the repository root:
 
 ```matlab
 cd Matlab/lqr
-desain_lqr
-cd ../swingup
-simulasi_swingup
+desain_lqr                 % LQR gain and related design data
+cd ../estimator
+desain_elo                 % ELO gains for the three observer variants
+cd ../..
+run(fullfile('Matlab','simulasi-laporan','jalankan_laporan.m'))
 ```
 
-`desain_lqr` generates `lqr/hasil/desain_lqr.mat`, which several subsequent scripts use. [Matlab/README.md](Matlab/README.md) gives the full run order, approximate run times, and a description of each folder. Simulation outputs and figures are already stored in the relevant `hasil/` subfolders, so the existing results can be inspected before rerunning the scripts.
+The first two commands regenerate the design inputs used by the final simulation: `Matlab/lqr/hasil/desain_lqr.mat` and `Matlab/estimator/hasil/desain_elo.json`. The final-report driver runs nine balance cases and nine full swing-up cases, each with finite-difference and ELO estimation. It uses a 2 ms control period, nominal plant parameters, and 2 kHz PDM.
 
-The earlier PWM and PDM implementations and their recordings are in `Program-(Code)/Swing-Up-Kit-Pendulum` and `Program-(Code)/Swing-Up-Kit-Pendulum_PDM`. The MATLAB firmware consistency check reads the earlier PWM sketch, not the timer firmware.
+> **Before rerunning the final simulation:** `sim_laporan.m` calls `modulator_pdm`, which was located in the removed folder `Matlab/alternatif-solusi-amplitudo-cart/`. The helper is not in the current working tree, so restore it (it is available in the repository history) or provide an equivalent function on the MATLAB path. The saved outputs from the completed run remain in `Matlab/simulasi-laporan/hasil/`.
 
-## Running the firmware
+[Matlab/README.md](Matlab/README.md) lists the remaining design scripts, their outputs, and the other simulation studies.
 
-**Before running the hardware:** read [Safety and setup](#safety-and-setup).
+## Saved results
 
-### Build and upload
+| Study | Where to look | Recorded result |
+|---|---|---|
+| Final-report simulation | [ringkasan_laporan.txt](Matlab/simulasi-laporan/hasil/ringkasan_laporan.txt), [summary figure](Matlab/simulasi-laporan/hasil/fig/fig_lengkap.png) | Finite-difference and ELO estimators each reached 9/9 balance and 9/9 handover and capture. Mean handover time was 4.481 s for finite differences and 4.293 s for ELO. Worst cart excursion was 91.4 mm and 91.7 mm, respectively. |
+| LQR design and assessment | [lqr/hasil/](Matlab/lqr/hasil/) | LQR gain, catch-region sweep, robustness check, and the catch-region plot. |
+| Swing-up design and robustness | [swingup/hasil/](Matlab/swingup/hasil/) | Gain design, parameter sweep, earlier cascade simulation, robustness results, and figures. |
+| ELO observer design | [estimator/hasil/](Matlab/estimator/hasil/) | Gain matrices, spectral radii, and quantization-noise estimates for the three variants. |
+| Model verification | [verifikasi_model/hasil/](Matlab/verifikasi_model/hasil/) | Verification summary and seven figures covering linearization, poles, energy, friction, cart motion, convergence, and shaft torque. |
 
-The report's main ESP32 firmware is [OL-CL_Record-rev-timer](Program-%28Code%29/OL-CL_Record-rev-timer/README.md), with its sketch in `Program-(Code)/OL-CL_Record-rev-timer/esp32_olcl_timer` and MATLAB host `olcl_host.m`. The sketch folder includes `swingup_core.cpp`, `swingup_core.h`, and the three `elo_*.h` variants. Arduino-ESP32 supplies the platform headers; the firmware comments target an ESP32 Dev Module with core 2.0.x or 3.x, and the timer README refers to core 2.0.15. See that README and host for the timer-specific protocol and setup.
+| Simulation | Hardware |
+|:---:|:---:|
+| <img src="figures/fig_balance.png" width="380" alt="Simulated balance response comparing finite-difference and ELO estimators"> | <img src="figures/fig_hw_balance.png" width="380" alt="Recorded cart position, pendulum angle, and mean duty after handover"> |
+| Simulated balance response, finite differences versus ELO. | Recorded cart, pendulum, and duty response over eight seconds after handover. |
 
-The earlier baseline controller firmware is in `Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup`. It was built with Arduino-ESP32 core 2.0.15. The following commands show how to compile and upload it with `arduino-cli`:
+The `figures/` folder also contains [fig_lengkap.png](figures/fig_lengkap.png) and [fig_hw_residual.png](figures/fig_hw_residual.png).
 
-```powershell
-arduino-cli compile --fqbn esp32:esp32:esp32 "Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup"
-arduino-cli upload --fqbn esp32:esp32:esp32 -p COM5 "Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup"
-```
+## Firmware and experiment data
 
-### Baseline MATLAB host
+**Plant measurement.** The [measurement kit README](Program-%28Code%29/Pengukuran-Kit-Pendulum/README.md) describes the ESP32 wiring, the [firmware](Program-%28Code%29/Pengukuran-Kit-Pendulum/esp32_pengukuran_pendulum/esp32_pengukuran_pendulum.ino), and the serial menu in [pend_log.m](Program-%28Code%29/Pengukuran-Kit-Pendulum/pend_log.m). The menu covers encoder calibration, motor dead zone, free oscillation, PRBS, pulses, and coast/brake tests. Recorded `.mat` and `.csv` files are in `data/`. The analysis scripts and their outputs are in `analisis/`.
 
-This example shows how to use the MATLAB host, with the serial port set for your device:
+**Baseline and PDM controllers.** [Swing-Up-Kit-Pendulum](Program-%28Code%29/Swing-Up-Kit-Pendulum/README.md) contains the earlier PWM firmware, its MATLAB host, and `data/` recordings for two kits and several trigger and feedforward settings. [Swing-Up-Kit-Pendulum_PDM](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/README.md) replaces continuous PWM with a first-order sigma-delta PDM. Its folder contains a separate firmware, host, and five test recordings. Consult each README for its build and bench status.
 
-```matlab
-cd('Program-(Code)/Swing-Up-Kit-Pendulum')
-sw_fw_host('open','COM5')
-sw_fw_host('cmd','ZERO')
-R = sw_fw_host('arm', 12, struct('trigCart',false,'visc',true));
-sw_fw_host('close')
-```
+**Combined open-loop and closed-loop studies.** [OL-CL_Record-rev](Program-%28Code%29/OL-CL_Record-rev/README.md) combines the PDM controller with open-loop and closed-loop recording in one firmware and host. The later [timer-PDM firmware](Program-%28Code%29/OL-CL_Record-rev-timer/README.md) moves the modulator into a timer ISR. It is the main firmware for the report; its README documents the commands, estimator variants, recovery logic, logs in `data/` and `data_v1/` through `data_v5/`, and bench results. Hardware balance after handover has not yet passed, and some newer modes have only been compiled or simulated. Treat the firmware as experimental and follow its wiring and safety instructions before powering the motor.
 
-### Safety and setup
+## Status and limitations
 
-Run `ZERO` with the cart centered on the rail and the pendulum hanging down. The [firmware README](Program-%28Code%29/Swing-Up-Kit-Pendulum/README.md) documents the pin map, encoder scales, motor direction, serial protocol, safety parameters, and bench procedure. Read it and check the wiring and polarity before applying power to the motor. The firmware is not a certified safety system, so provide a physical way to disconnect motor power.
-
-### Other firmware and tools
-
-The [Swing-Up-Kit-Pendulum_PDM](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/README.md) firmware is an experimental variant that replaces PWM with a sigma-delta modulator. That variant has not been tested on hardware. The [Pengukuran-Kit-Pendulum](Program-%28Code%29/Pengukuran-Kit-Pendulum/README.md) and [Pengukuran-Kit-Pendulum_nominal-kontroler](Program-%28Code%29/Pengukuran-Kit-Pendulum_nominal-kontroler/README.md) folders contain tools for measuring the plant. Some other folders hold older versions or experiment snapshots; check each folder's README before using it.
-
-## Results and limitations
-
-- **Cascade simulation.** The [swing-up simulation summary](Matlab/swingup/hasil/simulasi_swingup.txt) reports that 36/36 runs achieved handover and were caught: nine initial conditions for each of four estimator configurations. The simulation uses the `old-v1` model, either finite-difference or ELO estimation, and a 2 ms control period. The maximum cart excursion in the finite-difference group was 91.8 mm.
-- **Hardware logs.** The [firmware data folder](Program-%28Code%29/Swing-Up-Kit-Pendulum/data/) contains 16 `fw_k*.mat` logs covering two kits, two trigger settings, two viscous feedforward settings, and two repetitions with the finite-difference estimator. The [project work list](Daftar_Pekerjaan_Tersisa.md) reports that all 16 runs reached balance mode. The raw logs are available for reanalysis.
-- **Cart oscillation during balance.** The [cart amplitude analysis](Matlab/analisis-amplitudo-cart-balance/README.md) found that the pendulum could remain upright while the cart oscillated with a range of 57–201 mm. The main cause was the static friction dead zone. A PDM simulation in [alternatif-solusi-amplitudo-cart](Matlab/alternatif-solusi-amplitudo-cart/README.md) reduced the peak-to-peak oscillation from 34.9 mm to 2.0 mm, but that result has not yet been verified on hardware.
-- **Plant parameters.** The original design uses the `old-v1` parameters. [Matlab/robust_2kit/README.md](Matlab/robust_2kit/README.md) contains a new evaluation using the fitted parameters for Kit 2 and Kit 3. That folder also records a discrepancy between predictions from the fitted model and the behavior observed on the hardware.
-
-Hardware tests with the ELO estimator, closed-loop disturbance tests, the final IEEE report, slides, and video were still unfinished according to the [project work list](Daftar_Pekerjaan_Tersisa.md) dated 8 December 2026. That list is a working note and does not replace an evaluation of the most recent data.
-
-## License
-
-No explicit license is included. The code, documents, and data remain the property of their respective authors.
+- The final-report simulation results are based on the nominal model. They do not demonstrate that the same performance is achieved on the physical kit.
+- The hardware work has unresolved balance and static-friction issues; the firmware README gives the most detailed account of their current status.
+- No explicit license is included. The code, documents, and data remain the property of their respective authors.

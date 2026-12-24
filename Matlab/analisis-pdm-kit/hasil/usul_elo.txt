@@ -1,5 +1,0 @@
-=== VARIAN FIRMWARE ===
-varian        L31      L42     rho T5[ms]     kick x   kick phi     dither
-baku        246.3     34.2   0.855     38      10.26      53.66      0.236
-cepat       335.3     42.5   0.767     23      13.97      66.73      0.316
-halus        63.7      6.3   0.915     67       2.65       9.97      0.058

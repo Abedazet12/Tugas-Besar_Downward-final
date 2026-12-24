@@ -1,117 +1,60 @@
-# Matlab/ — desain dan verifikasi kendali
+# Matlab — control design and simulation
 
-Folder ini adalah satu-satunya tempat desain kendali dihitung. Semua nilai plant
-berasal dari `parameter_plant.m`; tidak ada angka plant yang ditulis ulang di
-skrip lain. Angka kontroler yang dipakai firmware dibaca ulang dan dibandingkan
-oleh `verifikasi/cek_konsistensi_firmware.m`.
+This folder contains the MATLAB implementation of the pendulum-cart model, controller design, simulations, and model verification. Numerical parameters are defined once in `parameter_plant.m`, swing-up gains in `gain_swingup.m`, and handover conditions in `syarat_handover.m`. The scripts add the folders they need to the MATLAB path.
 
-## Struktur
+## Current layout
 
-```
-Matlab/
-├── parameter_plant.m            parameter plant (satu sumber, dipakai semua)
-├── gain_swingup.m               gain swing-up (satu sumber angka)
-├── syarat_handover.m            syarat handover + batas keselamatan (satu sumber)
-│
-├── bersama/                     model dan utilitas lintas folder
-│   ├── lin_model.m              matriks A, B di sekitar posisi tegak
-│   ├── plant_deriv.m            dinamika nonlinier + gesekan tanh
-│   ├── rk4_prop.m               integrator RK4 satu periode kendali
-│   └── wrap_pi.m                pembungkus sudut ke (-pi, pi]
-│
-├── lqr/                         desain kontroler balance
-│   ├── desain_lqr.m             14 kandidat Bryson, penyaringan, desain A21
-│   ├── catch_area.m             mesin sapuan daerah catch (vektor)
-│   ├── sapuan_catch.m           sapuan halus, kotak handover, toleransi cart
-│   ├── uji_robust_lqr.m         robustness terhadap ketidakpastian parameter
-│   └── hasil/                   keluaran + fig/
-│
-├── swingup/                     desain hukum swing-up dan simulasi kaskade
-│   ├── desain_swingup.m         besaran desain + sapuan gain
-│   ├── cermin_firmware.m        salinan langkah demi langkah swingup_core.cpp
-│   ├── simulasi_swingup.m       kaskade 9 kondisi awal x 4 estimator
-│   ├── uji_robust_swingup.m     robustness terhadap mismatch parameter
-│   └── hasil/                   keluaran + fig/
-│
-├── estimator/                   observer ELO
-│   ├── varian_elo.m             parameter tiga varian (baku/cepat/halus)
-│   ├── elo_gain.m               gain L dari Riccati + metrik derau
-│   ├── desain_elo.m             gain, radius spektral, lantai derau
-│   └── hasil/
-│
-├── verifikasi/
-│   ├── cek_konsistensi_firmware.m   bandingkan angka firmware dengan desain
-│   └── hasil/
-│
-├── bandingkan_plant/            plant fit terbaru vs plant old vs log percobaan
-│   ├── bandingkan_plant.m       driver (replay duty + kaskade tertutup)
-│   ├── plant_varian.m           empat varian: old, old+stik, fit kit2, fit kit3
-│   ├── plant_maju.m             RK4 plant + kondisi stik + b_x + b2
-│   ├── replay_duty.m            uji loop terbuka (hanya model plant)
-│   ├── sim_kaskade.m            plant + cermin_firmware + estimator beda hingga
-│   └── hasil/                   ringkasan .txt, CSV, MAT, fig1..fig4 .png
-│
-├── analisis-amplitudo-cart-balance/   diagnosis ayunan cart di fase balance
-│   ├── jalankan_analisis.m      driver: metrik + verifikasi + simulasi + estimator
-│   ├── parameter_analisis.m     setelan olah data + angka kontroler firmware
-│   ├── muat_log.m               muat rekaman, kenali estimator (beda hingga/ELO)
-│   ├── turunan_lokal.m          nilai + turunan 1/2 dengan regresi lokal
-│   ├── metrik_balance.m         jangkauan, periode, duty, daerah mati gesek
-│   ├── rekonstruksi_duty.m      susun ulang duty dari state estimasi terekam
-│   ├── analisis_estimator.m     galat, dither, tunda, bias kecepatan
-│   ├── sim_balance.m            lingkar tertutup fase balance (5 varian plant)
-│   └── hasil/                   ringkasan .txt, JSON, fig1..fig4 .png
-│
-├── alternatif-solusi-amplitudo-cart/  simulasi usulan perbaikan
-│   ├── jalankan_alternatif.m    driver: 10 solusi x 9 kondisi awal + 3 sapuan
-│   ├── parameter_alternatif.m   setelan, plant, kontroler, daftar solusi
-│   ├── modulator_pdm.m          modulator PDM sigma-delta orde-1
-│   ├── plant_u0.m               plant dengan duty breakaway diatur (uji sensitivitas)
-│   ├── sim_kaskade_alt.m        satu run: plant + cermin_firmware + modulator
-│   ├── metrik_alt.m             metrik satu run (fokus fase balance)
-│   └── hasil/                   ringkasan .txt, JSON, CSV, fig1..fig4 .png
-│
-└── verifikasi_model/            verifikasi model plant (sudah ada sebelumnya)
+| Folder | Scripts | Purpose |
+|---|---|---|
+| `Matlab/` | `parameter_plant.m`, `gain_swingup.m`, `syarat_handover.m`, `fig_laporan.m` | Shared parameters and constraints, plus the standalone report-figure generator. |
+| `bersama/` | `lin_model.m`, `plant_deriv.m`, `rk4_prop.m`, `wrap_pi.m` | Linearized model, nonlinear plant dynamics, RK4 integration, and angle wrapping. |
+| `lqr/` | `desain_lqr.m`, `catch_area.m`, `sapuan_catch.m`, `uji_robust_lqr.m` | LQR gain selection, catch-region sweep, and robustness analysis. `desain_lqr.m` produces the gain used by the final simulation. |
+| `swingup/` | `desain_swingup.m`, `sapuan_parameter.m`, `simulasi_swingup.m`, `uji_robust_swingup.m`, `cermin_firmware.m` | Swing-up gain design, parameter sweep, cascade simulation, robustness study, and the MATLAB mirror of the firmware control loop. |
+| `estimator/` | `varian_elo.m`, `elo_gain.m`, `desain_elo.m` | Three ELO variants, the fixed-gain observer calculation, and the design script that writes the observer outputs. |
+| `simulasi-laporan/` | `parameter_laporan.m`, `sim_laporan.m`, `jalankan_laporan.m`, `gambar_laporan.m` | Final-report simulations for balance-only and swing-up through balance, for finite-difference and ELO estimators. |
+| `verifikasi_model/` | `verifikasi_model_pendulum.m` | Independent verification of the nonlinear model and its parameters. |
+
+Each study keeps its outputs in its own `hasil/` directory. The `hasil/` folders currently contain the saved outputs from these scripts.
+
+## Running the scripts
+
+Run the following from the repository root. The first two scripts generate the design inputs used by the final simulation.
+
+```matlab
+cd Matlab/lqr
+desain_lqr
+
+cd ../estimator
+desain_elo
+
+cd ../swingup
+desain_swingup
+simulasi_swingup
 ```
 
-`bandingkan_plant/` memerlukan hasil `../Program-(Code)/Pengukuran-Kit-Pendulum/analisis/kitN/hasil/`
-(skrip fitting rev3.0) di samping `lqr/hasil/desain_lqr.mat`.
+Additional LQR and swing-up studies are available in their respective folders: `sapuan_catch`, `uji_robust_lqr`, `sapuan_parameter`, and `uji_robust_swingup`. The standalone model check is run from `verifikasi_model`:
 
-Setiap skrip menulis ke `hasil/` di foldernya sendiri. Skrip yang membutuhkan
-hasil desain LQR membaca `lqr/hasil/desain_lqr.mat`.
+```matlab
+verifikasi_model_pendulum
+```
 
-## Urutan menjalankan
+The final-report entry point is:
 
-Setiap skrip menambahkan folder yang diperlukan ke path secara otomatis, jadi
-cukup `cd` ke folder skripnya (MATLAB R2024b):
+```matlab
+run(fullfile('Matlab','simulasi-laporan','jalankan_laporan.m'))
+```
 
-| # | Perintah | Keluaran | Waktu |
-|---|---|---|---|
-| 1 | `cd lqr; desain_lqr` | `lqr/hasil/desain_lqr.*` | ±35 s |
-| 2 | `cd lqr; sapuan_catch` | `lqr/hasil/sapuan_catch.*`, `lqr/hasil/fig/fig_catch.png` | ±20 s |
-| 3 | `cd lqr; uji_robust_lqr` | `lqr/hasil/uji_robust_lqr.*` | ±3 menit |
-| 4 | `cd estimator; desain_elo` | `estimator/hasil/desain_elo.*` | ±3 s |
-| 5 | `cd swingup; desain_swingup` | `swingup/hasil/desain_swingup.*` | ±90 s |
-| 6 | `cd swingup; sapuan_parameter` | `swingup/hasil/sapuan_parameter.*` | ±4 menit |
-| 7 | `cd swingup; simulasi_swingup` | `swingup/hasil/simulasi_swingup.*`, `fig_kaskade.png`, `fig_estimator.png` | ±150 s |
-| 8 | `cd swingup; uji_robust_swingup` | `swingup/hasil/uji_robust_swingup.*` | ±11 menit |
-| 9 | `cd verifikasi; cek_konsistensi_firmware` | `verifikasi/hasil/cek_konsistensi.*` | ±5 s |
-| 10 | `cd bandingkan_plant; bandingkan_plant` | `bandingkan_plant/hasil/*` | ±65 s |
-| 11 | `cd analisis-amplitudo-cart-balance; jalankan_analisis` | `analisis-amplitudo-cart-balance/hasil/*` | ±60 s |
-| 12 | `cd alternatif-solusi-amplitudo-cart; jalankan_alternatif` | `alternatif-solusi-amplitudo-cart/hasil/*` | ±180 s |
+It writes `ringkasan_laporan.txt`, `ringkasan_laporan.json`, `simulasi_laporan.mat`, and the two figures under `simulasi-laporan/hasil/`.
 
-Skrip 2, 3, 5, 6, 7, dan 8 memuat `lqr/hasil/desain_lqr.mat`, jadi jalankan skrip 1
-lebih dahulu. Skrip 11 dan 12 berdiri sendiri: masukannya rekaman telemetri di
-`Program-(Code)/Swing-Up-Kit-Pendulum/data/` dan
-`.../mungkin_data_elo/`, `estimator/hasil/desain_elo.json`, serta
-`lqr/hasil/desain_lqr.mat`.
+### Dependency needed by the final simulation
 
-## Konvensi
+`sim_laporan.m` calls `modulator_pdm` to turn the requested duty into pulses for the PDM plant model. That helper previously lived in `Matlab/alternatif-solusi-amplitudo-cart/modulator_pdm.m`, which is no longer in the working tree. `parameter_laporan.m` also adds that removed folder to the path. Restore the helper from the repository history, or provide an equivalent function on the MATLAB path, before rerunning `jalankan_laporan.m`. The saved results in `simulasi-laporan/hasil/` were produced before the folder was removed and remain available.
 
-- `phi = 0` saat tegak; `z = [x; phi; xdot; phidot]`; `u` = duty, `|u| <= 1`.
-- `Ts = 2 ms`, `nsub = 2`; pengukuran dikuantisasi (`xpc`, `thpc`).
-- Satuan SI. Ringkasan `.txt` memakai koma desimal; `.json`/`.mat` menyimpan
-  angka penuh untuk diolah lagi.
-- Dokumen desain di root workspace: `Desain_Kontroler_LQR_dan_Syarat_Handover.docx`
-  dan `Desain_Swing-Up_dan_Estimator.docx`; keduanya memuat persamaan OMML yang
-  bersesuaian dengan hukum di skrip ini.
+The other simulation scripts listed above do not call `modulator_pdm`; they use their own plant and controller implementations.
+
+## Output conventions
+
+- `phi = 0` at upright; the state is `z = [x; phi; xdot; phidot]`.
+- `u` is normalized motor duty, saturated to `|u| <= 1`; `x` and angles use SI units.
+- Plant parameters are sourced from `parameter_plant.m`. The ELO design reads those parameters through `elo_gain.m`, and `simulasi-laporan/parameter_laporan.m` loads the saved LQR and ELO results directly.
+- `fig_laporan.m` is a standalone generator for an older set of report figures. It is not called by `simulasi-laporan/jalankan_laporan.m`.

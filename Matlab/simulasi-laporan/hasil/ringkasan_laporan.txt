@@ -1,0 +1,27 @@
+SIMULASI FINAL BAGIAN III-B
+Plant nominal parameter_plant.m; Ts = 2.0 ms; PDM 2000 Hz (4 pulsa/perioda)
+Feedforward Coulomb saja; trigger tanpa syarat cart; estimator FD dan ELO baku.
+
+BALANCE: x0 {-20,0,20} mm, phi0 {-0.15,0,0.15} rad, diam.
+  estimator  ok  settle rata-rata [s]  settle maks [s]  max|x| [mm]  max|phi| [deg]  RMS e_xdot [mm/s]  RMS e_phidot [rad/s]
+  FD        9/9      0.533              1.008           85.8              8.6                4.48                0.2363
+  ELO       9/9      0.434              0.994           85.4              8.6                8.64                0.0437
+
+LENGKAP: sembilan kondisi awal desain swing-up, Tmax = 14 s.
+  estimator  handover  capture  mean tHand [s]  std [s]  mean max|x| [mm]  worst max|x| [mm]  mean max|phi| [deg]  worst [deg]  RMS u rata-rata  worst
+  FD        9/9 9/9         4.481    1.004               89.8                91.4                 28.0         29.5             0.487    0.504
+  ELO       9/9 9/9         4.293    1.059               89.8                91.7                 26.6         29.5             0.270    0.291
+
+Waktu handover per kondisi awal [s]:
+  IC 1: FD 3.0860, ELO 3.0680
+  IC 2: FD 5.0580, ELO 5.0840
+  IC 3: FD 5.2780, ELO 5.3180
+  IC 4: FD 3.1200, ELO 5.1100
+  IC 5: FD 5.0720, ELO 3.2600
+  IC 6: FD 5.2140, ELO 5.2520
+  IC 7: FD 5.1060, ELO 5.1520
+  IC 8: FD 3.2320, ELO 3.1980
+  IC 9: FD 5.1600, ELO 3.1940
+
+RMS e_xdot seluruh run balance (mm/s): FD 4.48, ELO 8.64
+RMS e_phidot seluruh run balance (rad/s): FD 0.236, ELO 0.044

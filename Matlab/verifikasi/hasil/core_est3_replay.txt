@@ -1,8 +1,0 @@
-langkah 15000
-bail 1
-max|du| 4.903e-03
-max|dvx| 4.973e-06
-max|dwp| 7.060e-05
-mode sama: 1
-max|dflags| 1
-divergen di langkah 0

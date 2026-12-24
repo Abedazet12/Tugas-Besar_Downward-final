@@ -1,9 +1,0 @@
-log,t_s,phi_deg,w_rad_s,dE_mJ,c1_energi,c2_sudut,c3_arah,sebab
-fw_fd_pdm,3.990,24.66,-2.497,+6.830,0,1,1,"energi"
-fw_fd_pwm,3.900,-26.01,+2.769,+5.412,1,1,1,"lolos"
-fw_elo_pdm,4.040,16.06,+0.036,+10.686,0,1,0,"energi+arah"
-fw_elo_pdm,5.030,0.37,+2.009,-9.272,0,1,0,"energi+arah"
-fw_elo_pdm,5.830,-25.62,+3.218,-5.448,1,1,1,"lolos"
-fw_elo_pdm_visc,4.870,0.25,+2.265,-15.062,0,1,0,"energi+arah"
-fw_elo_pdm_visc,5.640,-26.86,+3.439,-8.671,0,1,1,"energi"
-fw_elo_pwm,3.820,-25.38,+3.051,+0.226,1,1,1,"lolos"
