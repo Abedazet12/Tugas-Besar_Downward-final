@@ -55,7 +55,7 @@ The `figures/` folder also contains [fig_lengkap.png](figures/fig_lengkap.png) a
 
 **Plant measurement.** The [measurement kit README](Program-%28Code%29/Pengukuran-Kit-Pendulum/README.md) describes the ESP32 wiring, the [firmware](Program-%28Code%29/Pengukuran-Kit-Pendulum/esp32_pengukuran_pendulum/esp32_pengukuran_pendulum.ino), and the serial menu in [pend_log.m](Program-%28Code%29/Pengukuran-Kit-Pendulum/pend_log.m). The menu covers encoder calibration, motor dead zone, free oscillation, PRBS, pulses, and coast/brake tests. Recorded `.mat` and `.csv` files are in `data/`. The analysis scripts and their outputs are in `analisis/`.
 
-**Closed-loop firmware.** The [timer-PDM firmware README](Program-%28Code%29/OL-CL_Record-rev-timer/README.md) covers the open-loop and closed-loop ESP32 implementation: the firmware, `olcl_host.m`, serial commands, estimator variants, recovery logic, and bench results. Its logs are organized as `data/` and `data_v1/` through `data_v5/`. Hardware balance after handover has not yet passed, and some newer modes have only been compiled or simulated. Treat the firmware as experimental and follow its wiring and safety instructions before powering the motor.
+**Closed-loop firmware.** The [timer-PDM firmware README](Program-%28Code%29/OL-CL_Record-rev-timer/README.md) covers the open-loop and closed-loop ESP32 implementation: the firmware, `olcl_host.m`, serial commands, estimator variants, recovery logic, and bench results. Recorded runs are grouped by kit and test type under `data_kit2/`, `data_kit3/`, `data_disturbance-bail/`, and `data_video-percobaan/`. Treat the firmware as experimental and follow its wiring and safety instructions before powering the motor.
 
 ## Status and limitations
 
