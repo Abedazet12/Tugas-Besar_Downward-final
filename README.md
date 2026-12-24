@@ -4,6 +4,10 @@ This repository brings together the models, control designs, implementation, and
 
 The repository documents the work that has been completed, including simulations, telemetry logs, plant identification data, and working notes. It is not the final report.
 
+## Contents
+
+[Repository layout](#repository-layout) · [Working documents](#working-documents) · [Simulations and control design](#running-the-simulations-and-control-design) · [Firmware](#running-the-firmware) · [Results and limitations](#results-and-limitations) · [License](#license)
+
 ## Repository layout
 
 | Location | Contents |
@@ -16,14 +20,16 @@ The repository documents the work that has been completed, including simulations
 | [Session Summary/](Session%20Summary/) | A short handoff note from an earlier analysis. |
 | `workspace-old-implementation/`, `workspace-old-v3/` | Copies of older implementations and results. They are kept as archives rather than as the main reference. |
 
+## Working documents
+
 These working documents are a useful starting point for understanding the design:
 
-- [Penurunan_Model_Inverted_Pendulum_Cart_rev.docx](Penurunan_Model_Inverted_Pendulum_Cart_rev.docx)
-- [Desain_Kontroler_LQR_dan_Syarat_Handover.docx](Desain_Kontroler_LQR_dan_Syarat_Handover.docx)
-- [Desain_Swing-Up_dan_Estimator.docx](Desain_Swing-Up_dan_Estimator.docx)
-- [Metode_dan_Strategi_Kontrol_Swing-Up_Inverted_Pendulum.docx](Metode_dan_Strategi_Kontrol_Swing-Up_Inverted_Pendulum.docx)
-- [Analisis_Parameter_Model_Pendulum_old-v1.docx](Analisis_Parameter_Model_Pendulum_old-v1.docx)
-- [Protokol_Pengukuran_dan_Percobaan_Parameter_Model_Pendulum_rev3.0_amandemen.docx](Protokol_Pengukuran_dan_Percobaan_Parameter_Model_Pendulum_rev3.0_amandemen.docx)
+- [Model derivation](Penurunan_Model_Inverted_Pendulum_Cart_rev.docx)
+- [LQR controller and handover criteria](Desain_Kontroler_LQR_dan_Syarat_Handover.docx)
+- [Swing-up and estimator design](Desain_Swing-Up_dan_Estimator.docx)
+- [Swing-up control method and strategy](Metode_dan_Strategi_Kontrol_Swing-Up_Inverted_Pendulum.docx)
+- [Pendulum model parameter analysis (old-v1)](Analisis_Parameter_Model_Pendulum_old-v1.docx)
+- [Parameter measurement and experiment protocol (rev 3.0, amended)](Protokol_Pengukuran_dan_Percobaan_Parameter_Model_Pendulum_rev3.0_amandemen.docx)
 
 ## Running the simulations and control design
 
@@ -40,12 +46,18 @@ simulasi_swingup
 
 ## Running the firmware
 
+**Before running the hardware:** read [Safety and setup](#safety-and-setup).
+
+### Build and upload
+
 The main controller firmware is in `Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup`. It was built with Arduino-ESP32 core 2.0.15. The following commands show how to compile and upload it with `arduino-cli`:
 
 ```powershell
 arduino-cli compile --fqbn esp32:esp32:esp32 "Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup"
 arduino-cli upload --fqbn esp32:esp32:esp32 -p COM5 "Program-(Code)/Swing-Up-Kit-Pendulum/esp32_swingup"
 ```
+
+### MATLAB host
 
 This example shows how to use the MATLAB host, with the serial port set for your device:
 
@@ -57,7 +69,11 @@ R = sw_fw_host('arm', 12, struct('trigCart',false,'visc',true));
 sw_fw_host('close')
 ```
 
+### Safety and setup
+
 Run `ZERO` with the cart centered on the rail and the pendulum hanging down. The [firmware README](Program-%28Code%29/Swing-Up-Kit-Pendulum/README.md) documents the pin map, encoder scales, motor direction, serial protocol, safety parameters, and bench procedure. Read it and check the wiring and polarity before applying power to the motor. The firmware is not a certified safety system, so provide a physical way to disconnect motor power.
+
+### Other firmware and tools
 
 The [Swing-Up-Kit-Pendulum_PDM](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/README.md) firmware is an experimental variant that replaces PWM with a sigma-delta modulator. That variant has not been tested on hardware. The [Pengukuran-Kit-Pendulum](Program-%28Code%29/Pengukuran-Kit-Pendulum/README.md) and [Pengukuran-Kit-Pendulum_nominal-kontroler](Program-%28Code%29/Pengukuran-Kit-Pendulum_nominal-kontroler/README.md) folders contain tools for measuring the plant. Some other folders hold older versions or experiment snapshots; check each folder's README before using it.
 
@@ -69,5 +85,7 @@ The [Swing-Up-Kit-Pendulum_PDM](Program-%28Code%29/Swing-Up-Kit-Pendulum_PDM/REA
 - **Plant parameters.** The original design uses the `old-v1` parameters. [Matlab/robust_2kit/README.md](Matlab/robust_2kit/README.md) contains a new evaluation using the fitted parameters for Kit 2 and Kit 3. That folder also records a discrepancy between predictions from the fitted model and the behavior observed on the hardware.
 
 Hardware tests with the ELO estimator, closed-loop disturbance tests, the final IEEE report, slides, and video were still unfinished according to the [project work list](Daftar_Pekerjaan_Tersisa.md) dated 8 December 2026. That list is a working note and does not replace an evaluation of the most recent data.
+
+## License
 
 No explicit license is included. The code, documents, and data remain the property of their respective authors.
